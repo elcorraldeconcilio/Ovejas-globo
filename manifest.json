@@ -1,0 +1,17 @@
+{
+  "name": "Ovejas Globo",
+  "short_name": "Ovejas Globo",
+  "description": "Ovejas de gira por Aragón",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2f86d6",
+  "theme_color": "#2f86d6",
+  "icons": [
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
