@@ -1,6 +1,6 @@
 {
-  "name": "Ovejas Globo",
-  "short_name": "Ovejas Globo",
+  "name": "Ternascos de Aragón",
+  "short_name": "Ternascos",
   "description": "Ovejas de gira por Aragón",
   "lang": "es",
   "id": "./",
@@ -11,7 +11,17 @@
   "background_color": "#2f86d6",
   "theme_color": "#2f86d6",
   "icons": [
-    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
