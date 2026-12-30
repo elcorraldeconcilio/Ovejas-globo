@@ -184,7 +184,7 @@ var T={style:'torre',R:8},A={style:'aguaral',R:20,crumble:true},AH={style:'aguar
 
 function MU(c,det,top){return{style:'muro',R:10,c:c,det:det,top:top};}
 var PIE=['#e6d2aa','#c2a678','#90744e'],LAD=['#e59a6c','#c4724a','#8c4830'],OCR=['#f3cf8a','#e0ab62','#ab7a3e'],ROJ=['#eaa48a','#cc7862','#944a3e'],BLA=['#fffaf0','#efe4cc','#c4b496'],VER=['#cfdcbc','#a9bc94','#748462'],ROS=['#efc4bc','#d8988e','#a46862'],RCA=['#d8b494','#b0886c','#765442'],GRI=['#d9d2c0','#b3a992','#7f7560'];
-var TREN={style:'tren',R:14,h:42,amp:70};
+var TREN={style:'tren',R:14,h:42,amp:70},RUI=['#d8a070','#b47650','#7e4a34'];
 var LEVELS=[
   {name:'Los Mallos de Riglos',short:'Mallos de Riglos',hint:'Salta de mallo en mallo',wind:3,noise:[0.42,0.3],cunning:0.35,
    water:['rgba(72,184,170,0.82)','rgba(16,82,100,0.96)','#8ecfbf','#39858c'],maps:MAPS},
@@ -243,12 +243,25 @@ var LEVELS=[
   {name:'Valderrobres, puente y castillo',short:'Valderrobres',hint:'El puente de piedra y una balsa',wind:4,noise:[0.045,0.035],cunning:0.99,flood:'¡Que baja el Matarraña!',water:['rgba(64,190,190,0.83)','rgba(10,86,110,0.97)','#a0e2dc','#328a94'],
    maps:[{rocks:[P(70,450,370,MU(PIE,'sillar','almena')),P(500,610,170,PUE),P(730,680,140,B),P(935,610,170,PUE),P(1170,500,360,MU(PIE,'sillar','tejas'))],plants:[],shrooms:[],bells:[]}]},
   {name:'La plaza de Alcañiz y su lonja',short:'Alcañiz',hint:'La gran final: campana y catapultas',wind:5,noise:[0.04,0.03],cunning:0.99,flood:'¡Que se desborda el Guadalope!',bird:'paloma',water:AZUL,
-   maps:[{rocks:[P(70,480,370,MU(OCR,'arcos','tejas')),P(505,570,130,MU(PIE,'soportal','almena')),P(735,370,130,MU(PIE,'arcos','almena')),P(965,570,130,MU(PIE,'soportal','almena')),P(1150,480,380,MU(OCR,'arcos','tejas'))],plants:[],shrooms:[[1,0.5,'catapulta'],[3,0.5,'catapulta']],bells:[[800,190,0]]}]}
+   maps:[{rocks:[P(70,480,370,MU(OCR,'arcos','tejas')),P(505,570,130,MU(PIE,'soportal','almena')),P(735,370,130,MU(PIE,'arcos','almena')),P(965,570,130,MU(PIE,'soportal','almena')),P(1150,480,380,MU(OCR,'arcos','tejas'))],plants:[],shrooms:[[1,0.5,'catapulta'],[3,0.5,'catapulta']],bells:[[800,190,0]]}]},
+  {name:'Almudévar y su Corona',short:'Almudévar',hint:'Pacas de cereal y la campana del santuario',wind:4,noise:[0.1,0.08],cunning:0.9,flood:'¡Que se sale la balsa!',water:['rgba(214,170,90,0.9)','rgba(130,90,40,0.98)','#ecd098','#a9803e'],
+   maps:[{rocks:[P(70,490,370,MU(OCR,'ventanas','tejas')),P(500,610,150,PJA),P(735,430,130,MU(PIE,'sillar','almena')),P(950,610,150,PJA),P(1160,490,370,MU(OCR,'ventanas','tejas'))],plants:[],shrooms:[],bells:[[800,225,0]]}]},
+  {name:'Utebo y la Torre de los Espejos',short:'Utebo',hint:'Torres de ladrillo que brillan',wind:4,noise:[0.1,0.08],cunning:0.9,flood:'¡Que sube el Ebro!',bird:'paloma',water:['rgba(90,160,140,0.85)','rgba(24,78,68,0.98)','#a8d0bc','#4f8a74'],
+   maps:[{rocks:[P(70,500,360,MU(LAD,'ladrillo','tejas')),P(505,590,130,MU(LAD,'mudejar','almena')),P(740,430,120,MU(BLA,'ventanas','tejas')),P(965,590,130,MU(LAD,'mudejar','almena')),P(1170,500,360,MU(LAD,'ladrillo','tejas'))],plants:[],shrooms:[],bells:[]}]},
+  {name:'Casetas, nudo de trenes',short:'Casetas',hint:'¡Ojo, que se mueven los vagones!',wind:4,noise:[0.1,0.08],cunning:0.9,flood:'¡Que revienta el depósito!',water:['rgba(64,190,190,0.83)','rgba(10,86,110,0.97)','#a0e2dc','#328a94'],
+   maps:[{rocks:[P(70,480,370,MU(LAD,'ventanas','tejas')),P(520,630,205,TREN),P(765,400,70,FAR),P(875,630,205,TREN),P(1160,480,370,MU(LAD,'ventanas','tejas'))],plants:[],shrooms:[],bells:[]}]},
+  {name:'Sobradiel y su palacio',short:'Sobradiel',hint:'Barcas sobre el Ebro',wind:4,noise:[0.1,0.08],cunning:0.9,flood:'¡Que viene la crecida!',bird:'paloma',water:['rgba(90,160,140,0.85)','rgba(24,78,68,0.98)','#a8d0bc','#4f8a74'],
+   maps:[{rocks:[P(70,470,370,MU(LAD,'balcones','tejas')),P(500,660,180,B),P(745,470,110,MU(LAD,'arcos','tejas')),P(940,660,180,B),P(1160,470,370,MU(LAD,'balcones','tejas'))],plants:[],shrooms:[],bells:[]}]},
+  {name:'Mora de Rubielos',short:'Mora de Rubielos',hint:'Catapultas en el castillo',wind:5,noise:[0.1,0.08],cunning:0.9,flood:'¡Que baja la riada!',water:['rgba(64,190,190,0.83)','rgba(10,86,110,0.97)','#a0e2dc','#328a94'],
+   maps:[{rocks:[P(70,450,370,MU(PIE,'sillar','almena')),P(505,580,130,MU(PIE,'sillar','almena')),P(735,360,130,MU(PIE,'sillar','almena')),P(965,580,130,MU(PIE,'sillar','almena')),P(1160,450,370,MU(PIE,'sillar','almena'))],plants:[],shrooms:[[1,0.5,'catapulta'],[3,0.5,'catapulta']],bells:[]}]},
+  {name:'Rubielos de Mora',short:'Rubielos de Mora',hint:'Balcones y ropa tendida (no es Mora)',wind:4,noise:[0.1,0.08],cunning:0.9,flood:'¡Que rebosa la fuente!',bird:'paloma',water:['rgba(64,190,190,0.83)','rgba(10,86,110,0.97)','#a0e2dc','#328a94'],
+   maps:[{rocks:[P(70,490,370,MU(OCR,'balcones','tejas')),P(480,570,170,TEN),P(735,450,130,MU(PIE,'arcos','almena')),P(950,570,170,TEN),P(1160,490,370,MU(OCR,'balcones','tejas'))],plants:[],shrooms:[],bells:[]}]},
+  {name:'Belchite, pueblo viejo',short:'Belchite',hint:'Entre ruinas: aquí se va despacico',wind:3,noise:[0.1,0.08],cunning:0.9,flood:'¡Que sube la acequia!',water:['rgba(214,170,90,0.9)','rgba(130,90,40,0.98)','#ecd098','#a9803e'],
+   maps:[{rocks:[P(70,480,370,MU(RUI,'ruina','roto')),P(505,590,130,MU(RUI,'ruina','roto')),P(735,450,130,MU(RUI,'ruina','roto')),P(965,590,130,MU(RUI,'ruina','roto')),P(1160,480,370,MU(RUI,'ruina','roto'))],plants:[],shrooms:[],bells:[]}]}
 ];
 MAPS.forEach(function(m){m.rocks=m.rocks.map(function(a){return P(a[0],a[1],a[2]);});});
-var level=0,bells=[],cables=[];
+var level=10,bells=[],cables=[];
 function loadNum(k){try{return +localStorage.getItem('ovejas_'+k)||0;}catch(e){return 0;}}
-var unlocked=Math.min(LEVELS.length-1,loadNum('nivel'));
 function setLevel(n){level=n;if(bgCanvas)buildBg();}
 var TEAM=[
   {name:'Rojas',col:'#e8433f',dark:'#a9211f',wool:'#fffdf6'},
@@ -319,15 +332,68 @@ function pick(a){
   if(!a.bolsa||!a.bolsa.length){a.bolsa=a.slice();for(var i=a.bolsa.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a.bolsa[i];a.bolsa[i]=a.bolsa[j];a.bolsa[j]=t;}}
   return a.bolsa.pop();
 }
-// mezcla las frases generales con las del escenario
-function frase(tipo){var loc=LOCAL[level][tipo];return pick(loc&&Math.random()<0.4?loc:QUIPS[tipo]);}
-var BT=3.1,charla=6;
+/* ---------- el repertorio: muchas frases, cada cual en su pueblo, y sin repetirse ---------- */
+var REP={"gen":{"L":["¡Que voy de propio!","¡Aparta, maña, que vuelo!","¡Co, qué viaje!","¡Ahí va la moceta!","¡Que me esbafo!","¡Me lanzo con rasmia!","¡Menudo empentón me has dau!","¡Ridiela, qué alturica!","¡Zagales, mirad qué vuelo!","¡A que no me encorres!","¡Voy sin reblar!","¡Ni miaja de miedo!","¡Más alta que la boira!","¡Con este cierzo voy sola!","¡Ya verás tú qué chandrío!","¡Voy a por pan y vuelvo!","¡Hasta luego, maños!","¡Sujetadme el cachirulo!","¡Pa'l cielo derechica!","¡Ensanchad, que llevo lana!","¡Ternasca voladora!","¡Que me esbarizo por el aire!","¡Abre paso, somarda!","¡Voy escopeteada, co!","¡Voy a coger un capazo con las nubes!","¡Prepara el pozal, por si acaso!","¡Mocé, que te paso por arriba!","¡Yo voy, y si eso ya vuelvo!","¡Agárrate, zagala, que hay curvas!","¡Alááá, maña, qué airecico!"],"C":["¡Mira que eres zaforas!","¡Menudo tozolón me has dau!","¡Qué talegazo, maña!","¡Cacho zaborrera!","¡Más dura que un zaborro!","¡Me has escachau!","¡Ay, mi tozuelo!","¡So fata!","¡Ababola, mira ande vas!","¡Me has estricallau los rizos!","¡Que me haces una pitera!","¡Vaya empentón, co!","¡Se lo digo a mi agüela!","¡Qué chandrío de peinado!","¡Sin empujar, moceta!","¡Me has dejau esmirriada!","¡Te voy a encorrer hasta Teruel!","¡Sin muesos, que no soy longaniza!","¡Que llevo la lana recién lavada!","¡Más bruta que un arau!","¡Tranquilica, que hay prau pa todas!","¡Otra vez tú, cansina!","¡Y encima se ríe, la somarda!","¡Me has bulcau!","¡Garrampa en toda la pata!","¡Anda que no pica eso, maña!","¡Que me has chipiau… ah, no, es sudor!","¡Menudo trompazo, chica!","¡Animalica de Dios!","¡Así no, zaborrera, así no!"],"P":["¡Me he estalapizau!","¡Me he estozolau!","¡Qué tozolón más majo!","¡Me he esmorrau!","¡Aterrizaje de zaforas!","¡Pitera en salva sea la parte!","¡Esto escuece como hierro rusiente!","¡Patas arriba, sobinada!","¡Mira qué chandrío me he hecho!","¡Que me saquen de aquí, mocé!","¡Voy a esberrecar!","¡Me he quedau como un acerico!","¡Enebro, so zaborro!","¡No me queda ni una miaja sana!","¡Lana hecha un zarrio!","¡Madre, qué morrada!","¡Yo quería caer en blandico!","¡Ni con grúa me levantan!","¡Menudo trastazo, maña!","¡Ya me he escachau toda!"],"R":["¡Me has chipiau!","¡Chipiada hasta las orejas!","¡Qué remojón, maña!","¡Salgo hecha una sopa!","¡Que se me encoge la lana, co!","¡Al agua, pozal y todo!","¡Está helada, ridiela!","¡Voy a coger un pasmo!","¡Chipiadica me he quedau!","¡Ni miaja seca me queda!","¡Que alguien avise al navatero!","¡Qué badina más maja!","¡Me baño de propio, que conste!","¡Y eso que no era sábado!","¡Tendedme al cierzo!","¡Soy un ovillo chipiau!","¡Buenas tardes, truchas!","¡Esta orilla esbariza, avisad!","¡Glu… maña… glu!","¡Sacadme con el pozal!","¡Luego dirán que no me lavo!","¡Me he bulcau en el agua!","¡Menudo chandrío de baño!","¡Dile al pastor que llego tarde!","¡Agüica fresca, qué susto!"],"E":["¿Cuándo se almuerza aquí?","Me he cogido un capazo con la cabra","Tengo una galbana…","Esa de ahí es una somarda","No seas laminera, deja sal","Voy a escobar el corral y vuelvo","¿Tiras o qué, maña?","Qué jauta está hoy la hierba","¡Qué pincha va esa!","Aquí, esperando de propio","Mi agüela tiraba mejor","Me pica una garra","Estás más esmirriada que yo","¿Unas migas o qué?","No rebles, que vas bien","Hace un cierzo que pela","Alparceamos un ratico","Esta es fata, pero maja","Se me ha dormiu la patica","¡Qué bonico está el día!"]},"town":{"Riglos":{"L":["¡Del Pisón al cielo!"],"C":["¡Qué dura es la Visera, co!"],"P":[],"R":[],"E":["Los escaladores sufren de propio"]},"Río Gállego":{"L":[],"C":[],"P":[],"R":["¡Navatero, pásame el remo!","¡Qué badineta más fresca!"],"E":[]},"Murillo":{"L":["¡Sin arnés y con rasmia!"],"C":[],"P":[],"R":[],"E":["Desde la placeta se ven los mallos"]},"Concilio":{"L":["¡Guardadme una mesica!"],"C":[],"P":[],"R":[],"E":["Huele a guiso, yo no me muevo"]},"Loarre":{"L":["¡Al asalto, zagales!"],"C":["¡Que esto no es una almena, zaforas!"],"P":[],"R":[],"E":[]},"Ayerbe":{"L":["¡Cruzo la placeta por el aire!"],"C":[],"P":[],"R":[],"E":["Cajal ya me habría dibujau"]},"Bolea":{"L":[],"C":[],"P":[],"R":["¡Chipiada de zumo de cereza!"],"E":["Una cerecica y me voy"]},"Huesca":{"L":["¡Viva San Lorenzo, moceta!"],"C":["¡Ha sonau como la Campana!"],"P":["¡Tozolón en plena placeta!"],"R":[],"E":[]},"Almudévar":{"L":[],"C":[],"P":[],"R":[],"E":["Justicia de Almudévar: ¡que pague otra!"]},"Jaca":{"L":["¡Primer Viernes de Mayo, allá voy!"],"C":["¡Para, que hoy no hay batalla!"],"P":["¡Qué baluarte más zaborro!"],"R":["¡Al foso con los ciervos!"],"E":["¿Eso es la Oroel o es boira?"]},"Canfranc":{"L":["¡Sin billete y sin maleta!"],"C":["¡Pita antes de arrollar, maña!"],"P":["¡Me he esmorrau en el andén!"],"R":["¡Agua de nieve, qué pasmo!"],"E":["¿Pasa el tren o vamos andando?"]},"Broto":{"L":["¡Ordesa, prepara la hierbeta!"],"C":["¡Que no soy una roca, moceta!"],"P":["¡Estalapizada con vistas!"],"R":["¡Sorrosal me ha chipiau entera!"],"E":["Se oye la cascada, qué gozo"]},"Aínsa":{"L":["¡A la plaza, que hay Morisma!"],"C":["¡Yo en la Morisma voy de árbitra!"],"P":["¡Tozolón porticado!"],"R":["¡Se me ha chipiau el mercau!"],"E":["Al fresquet de los porches"]},"Alquézar":{"L":["¡Ni piso la pasarela!","¡Cañón, que voy con rasmia!"],"C":["¡La barandilla, co!"],"P":["¡Me he esbarizau hasta abajo!"],"R":["¡El Vero me ha chipiau!"],"E":["Huele a olivetas y a almendra","¿Esa pasarela aguanta, maña?"]},"Graus":{"L":["¡A por la longaniza!","¡Más larga que la longaniza voy!"],"C":["¡Que me estampas en la fachada!"],"P":["¡Tozolón pintau en la pared!"],"R":["¡La fuente me ha chipiau!"],"E":["Aquí vivió Costa: a estudiar, moceta","¿Una vueltica de longaniza?"]},"Sos":{"L":["¡Paso a su majestad lanuda!"],"C":["¡Que me abollas la corona!"],"P":["¡Tozolón de sangre azul!"],"R":["¡Baño real… y chipiau!"],"E":["Aquí nació un rey, yo no reblo"]},"Valpalmas":{"L":["¡Que voy y se cae todo!"],"C":["¡No empujes, que me desmorono!"],"P":["¡Chimenea estricallada!"],"R":["¡Barro hasta el tozuelo!"],"E":["No estornudes, que esto se esmorra"]},"Zaragoza":{"L":["¡El cierzo me lleva a Caspe!","¡Maaaña, qué ventolera!"],"C":["¡Me he comido un adoquín!","¡Cabezona, como las de fiestas!"],"P":["¡Tozolón delante de las palomas!"],"R":["¡El Ebro baja con ganas, co!","¡Pilarica, que me chipio!"],"E":["Paloma, no seas pincha","Goya me habría sacau más fea","Menudo capazo en la plaza"]},"Tarazona":{"L":["¡Corre, Cipotegato, que voy!","¡Que voy derechica al ruedo!"],"C":["¡Tomatazos sí, cabezazos no!"],"P":["¡Tozolón en el ruedo, olé!"],"R":["¡Aguada como tomate de ensalada!"],"E":["Martínez Soria era de aquí, ¿eh?","Con ese Moncayo nevau, ni me muevo"]},"Borja":{"L":["¡No me restaures en pleno vuelo!"],"C":["¡Me has dejau la cara como un cuadro!"],"P":["¡Ni con pincel me arreglan!"],"R":["¡Me hago mosto, maña!"],"E":["Voy a ver el Ecce Homo, de propio","Huele a garnacha que alimenta"]},"Calatayud":{"L":["¡Voy preguntando por la Dolores!"],"C":["¡Torre mudéjar, so zaborro!"],"P":["¡Tozolón de ladrillo visto!"],"R":["¡Al Jalón sin bañador!"],"E":["¿Unas frutas de Aragón, moceta?"]},"M. de Piedra":{"L":["¡Por la Cola de Caballo voy!"],"C":["¡Aparta, que me esbarizo!"],"P":[],"R":["¡Chipiada de cascada en cascada!"],"E":["Tanta agua, me entran ganas…"]},"Daroca":{"L":["¡Por la Puerta Baja sin llamar!"],"C":["¡Muralla, avisa, co!"],"P":["¡Me he esmorrau en la muralla!"],"R":["¡La rambla me arrastra!"],"E":["Hay más torres que ovejas","La mula llegaba más despacio"]},"Teruel":{"L":["¡Torico, quita, que eres chiquitico!","¡Existo, y además vuelo!"],"C":["¡Cuidadico, que jamón no soy!","¡Ni el torico embiste así!"],"P":["¡Tozolón de amante despechada!"],"R":["¡Diego, que yo no soy Isabel!"],"E":["Chomón me sacaba en una película","Un besico no, que acabamos mal"]},"Albarracín":{"L":["¡Casica colgada, que voy!"],"C":["¡Esa pared va torcida, co!"],"P":["¡Me he estozolau cuesta abajo!"],"R":["¡De morros al Guadalaviar!"],"E":["To de color rodeno, hasta mi lana","La Julianeta está más derecha que yo"]},"Valderrobres":{"L":["¡Mare meua, quin vol!","¡Adeu, xiquets!"],"C":["¡Ai, quin colp!"],"P":["¡Quina morrada, mare!"],"R":["¡Mare meua, estic xopa!"],"E":["Aquí el aceite es de primera","Pedro Saputo ya habría ganau"]},"Alcañiz":{"L":["¡Redoblad, que salgo!","¡Más rápida que en Motorland!"],"C":["¡Suenas más que un bombo!"],"P":["¡Se ha oído en Calanda!"],"R":["¡Al Guadalope con tambor y todo!"],"E":["Rompo la hora y me echo a dormir","Buñuel haría una peli rara de esto"]}},"prov":{"Todo Aragón":{"L":["¡Chufla, chufla, que no me aparto yo!","¡Soy de Aragón y no reblo!","¡Que me apunten pa la jota!"],"C":["¡Más terca que un baturro en la vía!","¿Cabezona yo? Aragonesa"],"P":[],"R":["¡Ni bailando la jota me seco!"],"E":["¿Un guiñote mientras tanto?","¿Y las migas pa cuándo?"]},"Muy de Zaragoza":{"L":["¡Hasta Juslibol de un salto!","¡Más deprisa que el tranvía!","¡Cierzo, no me despeines!"],"C":["¡Esto está más lleno que la Ofrenda!","¡Aparta, que voy al Tubo!"],"P":[],"R":["¡Ni en la playa de Zaragoza!"],"E":["¿Unos adoquines, maña?","He quedau en la plaza España"]},"Muy de Huesca":{"L":["¡Moceta, aparta la cabecica!","¡Más alta que el Tozal de Guara!","¡Del Pirineo bajo sin cadenas!"],"C":["¡Que se me cae la trenza de Almudévar!","¡Ay, qué empentonet!"],"P":[],"R":["¡Ibón va, ibón viene!"],"E":["Me voy a la placeta un ratet","Un paseet por el Coso"]},"Muy de Teruel":{"L":["¡Que Teruel también existe, co!","¡Al mudéjar, que es Patrimonio!","¡Voy a ver al Torico de propio!"],"C":["¡Vaquilla, sujeta el pañuelico!","¡Jamón, jamón, y yo ternasco!"],"P":[],"R":["¡Ni los Amantes lloraron tanto!"],"E":["¿Una trufeta pa cenar?","En Calanda suenan y aquí balan"]}},"fam":{"L":["¡Esta va por Labordeta!","¡Un rebaño en la mochila!","¡El universo debajo de mí!","¡Entre dos mallos, maña!","¡Va por los Berzas!","¡Jamón pa todo el rebaño!","¡Voy a contar uno cortico!","¡Con acento maño y pa’lante!","¡El aire sí que es pa mí!","¡Goya, sácame guapa!","¡Oveja andaluza no: aragonesa!","¡Me circula la sangre a lo Servet!","¡Fuego! Digo… ¡beee!","¡Desde medio campo, como Nayim!","¡Beee en do de pecho, como Fleta!"],"C":["¡Sin ti… iba más ancha!","¡Cortico, pero vaya trompazo!","¡Cuidado la boina, rediez!","¡Me has dejau de pintura negra!","¡Me has descolocau las neuronas!","¡A mí no me asaltan, maña!","¡Vaya gancho de Perico!","¡Toma revés de Conchita!"],"P":["¡Recorro el país a tozolones!","¡Maldito enebro!","¡El peor aterrizaje del continente!","¡Ni Goya pinta este tozolón!","¡Qué tozolón más surrealista!","¡Cajal, ven a contar neuronas!","¡Esto lo sacan en Oregón TV!"],"R":["¡Sin toalla no soy nada!","¡La chipiada adecuada!","¡Se me ha chipiau el cachirulo!","¡El río no es pa mí!","¡Quién nadara como Teresa Perales!"],"E":["Con mochila y bota, de pueblo en pueblo","¡Sin pienso no soy nada!","Aquí, en heroico silencio","¿Un bocadico de jamón, maña?","Cachirulo puesto, chiste listo","Va por Esteso, con retranca","«Tozolón»: míralo en la Moliner","El vuelo bueno, si breve, mejor","Que toque la Ronda de Boltaña"]}};
+var NOMBRES={'Riglos':0,'Río Gállego':1,'Loarre':2,'Valpalmas':3,'Ayerbe':4,'Bolea':5,'Zaragoza':6,'Teruel':7,'Huesca':8,'Murillo':9,'Concilio':10,'Broto':11,'Aínsa':12,'Alquézar':13,'Jaca':14,'Canfranc':15,'Graus':16,'Calatayud':17,'Tarazona':18,'Daroca':19,'Sos':20,'Borja':21,'M. de Piedra':22,'Albarracín':23,'Valderrobres':24,'Alcañiz':25,'Almudévar':26};
+// más frases de cosecha propia: L lanzar, C chocar, P estrellarse, R agua, E esperando
+var COSECHA={
+ 26:['¡A por una trenza, co!|¡Justicia voy buscando!|¡Que me juzguen en el aire!','¡Que yo era la tejedora buena!|¡Justicia, que me ha empujau!','¡Se me han hecho trenzas las patas!','¡Trenza remojada, qué pecau!','Herrero, uno. Tejedores… ya veremos|Una trencica y sigo|¿Cuánto falta pa la gaita?'],
+ 27:['¡Ocho mil azulejos y yo sin peinar!|¡A mirarme en los espejos!','¡Siete años de mala suerte, co!|¡Que rompes la torre de los espejos!','¡Azulejo en salva sea la parte!','¡Me veo chipiada en la torre!','¿Salgo guapa en esa torre?|Estoy contando azulejos, no hables|Torre de los Espejos: qué coqueta'],
+ 28:['¡Tren de Casetas, sale ya!|¡Próxima parada: el tozolón!|¡Sin billete desde Casetas!','¡Choque de trenes, maña!|¡Que cambies de vía, co!','¡Descarrilamiento lanudo!','¡Me dijeron que era parada en seco!','En Casetas yo solo cambio de vía|¿Ese era mi tren?|Chucu chucu, beee'],
+ 29:['¡Paso a la condesa de Sobradiel!|¡Al palacio voy, maños!','¡Modales, que hay condes delante!','¡Tozolón de alta alcurnia!','¡Barquero, que me chipio!|¡Al Ebro sin barca!','¿Cruzamos en la barca, moceta?|A un saltico de Zaragoza, qué comodidad|Yo aquí pido palacio con vistas'],
+ 30:['¡Al castillo de los Heredia!|¡Mora DE Rubielos, allá voy!','¡Que no me confundas, co!|¡A las almenas no, a mí!','¡Menudo tozolón feudal!','¡Mora en remojo!','Esto es Mora de Rubielos, no te líes|¿Las moras son de Mora o de Rubielos?|Vaya castillazo, maña'],
+ 31:['¡Rubielos DE Mora, apúntatelo!|¡Por el portal sin llamar!','¡Que esto no es la otra, zaforas!','¡Tozolón en el portal!','¡Rubielos pasada por agua!','Mandé una carta y llegó a Mora|¿Mora o Rubielos? Las dos, pero al revés|Qué balcones más majos'],
+ 32:['¡Vuelo bajico y con respeto!|¡Despacico por encima del Arco!','¡Perdona, maña, ha sido sin querer!','¡Ay, cuidadico con las piedras!','¡Al agua sin armar ruido!','Shh… aquí se habla bajico|Cuántas historias guardan estas piedras|Con guía y despacico, moceta|Qué silencio tan grande'],
+ 10:['¡Desde Concilio a todo Aragón!|¡Guardadme la cena, que me voy de gira!','¡Que hay huéspedes durmiendo!','¡Tozolón en el corral!','¡Barranco va!','Hoy huele a cosa fina en la cocina|De aquí se sale ternasca y se vuelve sabia'],
+ 8:['¡Por las Cuatro Esquinas voy!','¡Que estamos en el Coso, co!','','','¿Quién ha visto a las Pajaritas del parque?'],
+ 9:['¡Balsa va, balsa viene!','','','','Esos de la balsa van chillando más que yo']
+};
+var EXTRA={
+ 'gen':['¡Que voy más hinchada que un pozal!|¡Mirad, sin patas!|¡Voy de boda, apartad!|¡Me lanza la galbana no, la rasmia!|¡Esta vez sí que sí, maña!','¿Tú de quién eres, zaforas?|¡Que soy de la misma cuadrilla… casi!|¡Ese cabezazo es de fiestas!','¡Me he dejau los morros!|¡Aterricé de propio, eh!|¡Esto con árnica se cura!','¡Me chipio y no me había depilau!|¡Que alguien avise al pastor nadador!','¿Quién se ha comido mi almuerzo?|Yo, con un bocadico, tiro mejor|Ese apunta como mi agüelo sin gafas|¡Venga, que se enfrían las migas!|Si gano, me hago una permanente'],
+ 'Huesca':['¡Hasta los Monegros llego!|¡Como el Tozal, pero con lana!','¡Pa\u2019 chulería la mía, moceta!','¡Vaya tozolonet!','¡Ni en el ibón de Plan me mojo tanto!','¿Bajamos a las fiestas de San Lorenzo?'],
+ 'Zaragoza':['¡El cierzo me hace de motor!|¡A por unas frutas de Aragón!','¡Que no soy un adoquín, maño!','¡Menuda morrada en el Coso!','¡Me he chipiau hasta el cachirulo!','En el Tubo me esperan unas tapicas'],
+ 'Teruel':['¡Desde Teruel con existencia propia!|¡Voy más alta que una torre mudéjar!','¡Ay, mi jamón… digo mi anca!','¡Tozolón de récord en Teruel!','¡Qué frío pa bañarse aquí!','En Teruel refresca hasta en agosto, co']
+};
+var PUEBLO=[],PROV={},GEN={},FAM={},MM=['L','C','P','R','E'];
+function montaFrases(){
+  function junta(dest,m,lista){lista.forEach(function(t){if(t&&dest[m].indexOf(t)<0)dest[m].push(t);});}
+  function vacio(){return{L:[],C:[],P:[],R:[],E:[]};}
+  var i;for(i=0;i<LEVELS.length;i++)PUEBLO[i]=vacio();
+  GEN=vacio();FAM=vacio();['Huesca','Zaragoza','Teruel'].forEach(function(p){PROV[p]=vacio();});
+  MM.forEach(function(m,k){
+    junta(GEN,m,REP.gen[m]||[]);junta(GEN,m,(REP.prov['Todo Aragón']||{})[m]||[]);junta(GEN,m,EXTRA.gen[k].split('|'));
+    for(var p in PROV){junta(PROV[p],m,(REP.prov['Muy de '+p]||{})[m]||[]);junta(PROV[p],m,EXTRA[p][k].split('|'));}
+    junta(FAM,m,REP.fam[m]||[]);
+    for(var t in REP.town)if(NOMBRES[t]!==undefined)junta(PUEBLO[NOMBRES[t]],m,REP.town[t][m]||[]);
+    for(var n in COSECHA)junta(PUEBLO[n],m,COSECHA[n][k].split('|'));
+  });
+  junta(GEN,'L',QUIPS.fly);junta(GEN,'C',QUIPS.hit);junta(GEN,'R',QUIPS.water);junta(GEN,'E',QUIPS.chat);
+  LOCAL.forEach(function(l,n){junta(PUEBLO[n],'L',l.fly||[]);junta(PUEBLO[n],'R',l.water||[]);junta(PUEBLO[n],'E',l.chat||[]);});
+  // las del enebro, para cuando de verdad haya un enebro
+  ['P'].forEach(function(m){[GEN,FAM].forEach(function(d){d[m]=d[m].filter(function(t){if(/enebro/i.test(t)){if(QUIPS.enebro.indexOf(t)<0)QUIPS.enebro.push(t);return false;}return true;});});});
+}
+var dichas={};
+try{JSON.parse(localStorage.getItem('ovejas_dichas')||'[]').forEach(function(t){dichas[t]=1;});}catch(e){}
+function apunta(){try{localStorage.setItem('ovejas_dichas',JSON.stringify(Object.keys(dichas)));}catch(e){}}
+function sinDecir(a){return a.filter(function(t){return !dichas[t];});}
+// al empezar una partida, el pueblo recupera las frases que ya había gastado del todo
+function refrescaPueblo(n){MM.forEach(function(m){var a=PUEBLO[n][m];if(a.length&&!sinDecir(a).length)a.forEach(function(t){delete dichas[t];});});}
+function frase(tipo){
+  var m={fly:'L',hit:'C',water:'R',chat:'E',crash:'P'}[tipo],s=sitio(level),prov=PROVS[s.p].id,sobrio=level===32;
+  var capas=[[PUEBLO[level][m],0.46],[sobrio?[]:PROV[prov][m],0.16],[sobrio?[]:FAM[m],0.12],[GEN[m],0.26]];
+  var libres=capas.map(function(c){return[sinDecir(c[0]),c[1]];}).filter(function(c){return c[0].length;});
+  if(!libres.length){capas.forEach(function(c){c[0].forEach(function(t){delete dichas[t];});});libres=capas.filter(function(c){return c[0].length;});}
+  var r=Math.random()*libres.reduce(function(a,c){return a+c[1];},0),i=0;while(i<libres.length-1&&(r-=libres[i][1])>0)i++;
+  var l=libres[i][0],t=l[Math.floor(Math.random()*l.length)];dichas[t]=1;apunta();return t;
+}
+montaFrases();
+var BT=3.1,charla=4,estrellada=false;
 function say(x,y,text){
   bubbles.push({x:x,y:y,text:text,t:BT});if(bubbles.length>3)bubbles.shift();
 }
 
 function newGame(vsCpu){
-  balon=null;cencerro=null;uvas=[];brocha=null;manada=null;eclipse=null;ultima=[null,null];nueva=-1;cpu=vsCpu;state='play';winner=-1;turnCount=0;water=waterTarget=740;parts=[];bubbles=[];rings=[];
+  refrescaPueblo(level);estrellada=false;balon=null;cencerro=null;uvas=[];brocha=null;manada=null;eclipse=null;ultima=[null,null];nueva=-1;cpu=vsCpu;state='play';winner=-1;turnCount=0;water=waterTarget=740;parts=[];bubbles=[];rings=[];
   var L=LEVELS[level],m=L.maps[Math.floor(Math.random()*L.maps.length)];
   baseTop=Math.max(110,Math.min(240,Math.min.apply(null,m.rocks.map(function(r){return r.y;}))-222));camTop=baseTop;
   var spread=Math.max(1,Math.min(1.22,sw/Math.min(sh/(CAMB-baseTop),sw/W)/W));
@@ -369,8 +435,8 @@ function humanTurn(){return state==='play'&&!(cpu&&turnTeam===1);}
 function choose(s){if(!s||!s.alive||s===active)return;if(!puede(s)){say(s.x,s.y-60,pick(['¡Yo ya he tirado!','¡Que tiren las otras!','¡Estoy recuperando!']));snd.beee(0.4);return;}active=s;aim=null;banner.t=3.8;snd.beee();}
 function startTurn(){
   active=frontSheep(turnTeam);
-  turnCount++;aim=null;used=false;cpuPlan=null;cpuUses=Math.random()<LEVELS[level].cunning;state='play';
-  wind=Math.round((Math.random()*2-1)*LEVELS[level].wind);
+  turnCount++;aim=null;used=false;cpuPlan=null;cpuUses=Math.random()<dificultad().cunning;state='play';
+  estrellada=false;wind=Math.round((Math.random()*2-1)*LEVELS[level].wind);
   if(eclipse){if(eclipse.usado)eclipse=null;else if(eclipse.team===turnTeam){eclipse.usado=true;say(active.x,active.y-60,'¡No veo ni torta!');}}
   if(level===6)wind=(Math.random()<0.5?-1:1)*(3+Math.floor(Math.random()*4));
   if(turnCount>10){waterTarget-=38;say(W/2,water-60,LEVELS[level].flood||'¡Que sube el río!');}
@@ -421,6 +487,7 @@ function physics(s,dt,sim){
       if(!sim&&r.crumble&&vn<-240&&uy<-0.6&&r.cool<=0){r.cool=0.6;r.y0+=30;r.y+=30;snd.boom();burst(s.x,r.y,16,'214,170,112',300,7,900);}
       s.vx-=(1+bounce)*vn*ux;s.vy-=(1+bounce)*vn*uy;
       if(!sim&&vn<-330){snd.bonk();shake=Math.max(shake,4);}
+      if(!sim&&vn<-430&&!estrellada&&state==='flight'){estrellada=true;say(s.x,s.y-55,frase('crash'));}
     }
     if(uy<-0.7){s.ground=true;if(!sim){s.rock=r;s.glide=0;}var f=Math.pow(s.air>0?0.5:0.02,dt);s.vx*=f;}
   }
@@ -435,7 +502,7 @@ function hazards(s){
     if(Math.abs(dx)<52&&Math.abs(dy)<44&&s.vy>40){var cat=h.kind==='catapulta';s.vy=-Math.max(cat?820:560,s.vy*0.9);s.vx+=cat?(s.team?-260:260):dx*3;s.ground=false;snd.boing();if(cat)say(s.x,s.y-50,'¡Catapulta va!');}}
   for(i=0;i<plants.length;i++){h=plants[i];dx=s.x-(h.rock.x+h.rock.w*h.f);dy=s.y-(h.rock.y-(h.type?48:32));
     if(Math.abs(dx)<s.r+(h.type?16:24)&&Math.abs(dy)<s.r+(h.type?40:24)&&s.hitCd<=0){
-      s.vx=(dx>=0?1:-1)*430;s.vy=-520;s.ground=false;s.hitCd=0.5;s.dizzy++;say(s.x,s.y-50,pick(QUIPS[['coscoja','enebro','torico','gallo'][h.type]]));snd.beee();}}
+      s.vx=(dx>=0?1:-1)*430;s.vy=-520;s.ground=false;s.hitCd=0.5;s.dizzy++;say(s.x,s.y-50,h.type<2&&Math.random()<0.5?frase('crash'):pick(QUIPS[['coscoja','enebro','torico','gallo'][h.type]]));snd.beee();}}
 }
 
 function collide(){
@@ -468,7 +535,7 @@ function collide(){
 var NEW=[{pow:4,after:3},{pow:5,after:6},{pow:6,after:9},{pow:7,after:11},{pow:8,after:13},{pow:9,after:15},{pow:10,after:17},{pow:11,after:19},{pow:12,after:21}];
 var balon=null,cencerro=null,nueva=-1,squadBack='menu';
 var squad=(function(){try{var a=(localStorage.getItem('ovejas_cuadrilla')||'').split(',').map(Number).filter(function(v,i,l){return v>=0&&v<POW.length&&v===Math.floor(v)&&l.indexOf(v)===i;});return a.length===4?a:[0,1,2,3];}catch(e){return[0,1,2,3];}})();
-function libre(p){return p<4||!cpu||unlocked>=NEW[p-4].after;}
+function libre(p){return p<4||!cpu||nGanadas()>=NEW[p-4].after;}
 function squadNow(){var l=squad.filter(libre);[0,1,2,3].forEach(function(p){if(l.length<4&&l.indexOf(p)<0)l.push(p);});return l;}
 // entra una y sale la que más tiempo lleva
 function alistar(p){if(squad.indexOf(p)>=0||!libre(p))return;squad=squadNow();squad.shift();squad.push(p);try{localStorage.setItem('ovejas_cuadrilla',squad.join(','));}catch(e){}}
@@ -679,7 +746,7 @@ function think(){
     mates.forEach(function(m){if(m!==me&&Math.abs(m.x-s.x)<60&&Math.abs(m.y-s.y)<60)score-=40;});
     if(!best||score>best.score)best={score:score,ang:ang,pow:pow};
   }
-  var nz=LEVELS[level].noise,ciega=aCiegas()?4:1;
+  var nz=dificultad().noise,ciega=aCiegas()?4:1;
   best.ang+=(Math.random()-0.5)*nz[0]*ciega;
   best.pow=Math.max(0.05,Math.min(0.98,best.pow+(Math.random()-0.5)*nz[1]*ciega));
   return best;
@@ -839,7 +906,7 @@ function update(dt){
       }
     }else if(!aim){
       if(banner.t<=0&&!bubbles.length&&(charla-=dt)<=0){
-        charla=5+Math.random()*5;var vivas=sheep.filter(function(q){return q.alive;}),q=vivas[Math.floor(Math.random()*vivas.length)];
+        charla=3.5+Math.random()*3.5;var vivas=sheep.filter(function(q){return q.alive;}),q=vivas[Math.floor(Math.random()*vivas.length)];
         if(q){say(q.x,q.y-60,frase('chat'));if(Math.random()<0.4)snd.beee(0.25);}
       }
     }else if(aim){
@@ -889,7 +956,7 @@ function endTurn(){
   var a=teamAlive(0).length,b=teamAlive(1).length;
   if(!a||!b){
     winner=a?0:(b?1:-1);state='over';overT=0;snd.win();
-    if(cpu&&winner===0&&level<LEVELS.length-1&&unlocked<level+1){unlocked=level+1;try{localStorage.setItem('ovejas_nivel',unlocked);}catch(e){}NEW.forEach(function(n){if(n.after===unlocked){alistar(n.pow);nueva=n.pow;}});}
+    if(cpu&&winner===0&&!ganadas[level]){ganar(level);var hechas=nGanadas();NEW.forEach(function(n){if(n.after===hechas){alistar(n.pow);nueva=n.pow;}});}
     return;
   }
   turnTeam=1-turnTeam;startTurn();
@@ -928,7 +995,7 @@ function mallo(x,base,w,top,light,mid,dark,R){        // un mallo lejano
   g.restore();
   for(i=0;i<9;i++)ell(x+w*(0.18+R()*0.65),top+3+R()*8,5+R()*7,4+R()*3,0,'rgba(75,105,65,0.8)');
 }
-function paintBackground(){[paintRiglos,paintRio,paintLoarre,paintAguarales,paintAyerbe,paintBolea,paintPilar,paintTeruel,paintHuesca,paintMurillo,paintConcilio,paintBroto,paintAinsa,paintAlquezar,paintJaca,paintCanfranc,paintGraus,paintCalatayud,paintTarazona,paintDaroca,paintSos,paintBorja,paintPiedra,paintAlbarracin,paintValderrobres,paintAlcaniz][level]();
+function paintBackground(){[paintRiglos,paintRio,paintLoarre,paintAguarales,paintAyerbe,paintBolea,paintPilar,paintTeruel,paintHuesca,paintMurillo,paintConcilio,paintBroto,paintAinsa,paintAlquezar,paintJaca,paintCanfranc,paintGraus,paintCalatayud,paintTarazona,paintDaroca,paintSos,paintBorja,paintPiedra,paintAlbarracin,paintValderrobres,paintAlcaniz,paintAlmudevar,paintUtebo,paintCasetas,paintSobradiel,paintMora,paintRubielos,paintBelchite][level]();
   if(level>10){g.fillStyle='rgba(196,222,245,0.2)';g.fillRect(-700,-400,3000,1300);}}
 function paintRiglos(){
   var x0=-ox/sc,x1=W+ox/sc,y0=-oy/sc,y1=H+oy/sc,R=rnd(7),x,i;
@@ -1445,6 +1512,7 @@ function paintMuro(r){
   cuerpo(w,c[0],c[1],c[2]);g.save();rr(0,4,w,780,7);g.clip();
   var d=r.det,n;
   if(d==='sillar'||d==='ventanas'||d==='arcos'||d==='soportal')sillares(R,w,30,520);
+  if(d==='ruina'){for(y=30;y<520;y+=13){caja(0,y,w,2,'rgba(255,220,190,0.25)');}for(i=0;i<w/9;i++)circ(R()*w,30+R()*260,2+R()*6,'rgba(70,35,25,0.55)');n=Math.max(1,Math.floor(w/110));for(i=0;i<n;i++)arco(w*(i+0.5)/n,70,15,52,'#4a241c');}
   if(d==='ladrillo'||d==='mudejar'){for(y=30;y<520;y+=13){caja(0,y,w,2,'rgba(255,225,190,0.35)');for(x=(y%26?0:13);x<w;x+=26)caja(x,y,2,13,'rgba(255,225,190,0.3)');}}
   if(d==='ventanas'){n=Math.max(1,Math.floor(w/70));for(y=46;y<300;y+=76)for(i=0;i<n;i++){x=w*(i+0.5)/n;arco(x,y,15,46,'#f6e3bd');arco(x,y+5,10,38,'#4a3436');caja(x-1.5,y+5,3,38,'#f6e3bd');}}
   if(d==='balcones'){n=Math.max(1,Math.floor(w/76));for(y=44;y<300;y+=82)for(i=0;i<n;i++){x=w*(i+0.5)/n;caja(x-17,y,34,50,'#f7ead0');caja(x-12,y+5,24,45,'#5a3a30');caja(x-1.5,y+5,3,45,'#f7ead0');caja(x-23,y+50,46,6,'#8a6a4a');for(var k=-20;k<=20;k+=8)caja(x+k,y+32,2.5,20,'#3a2c2c');caja(x-22,y+30,44,3,'#3a2c2c');if(R()<0.5){circ(x+14,y+46,7,'#3f7a35');circ(x+16,y+42,4,'#e8433f');}}}
@@ -1465,6 +1533,7 @@ function paintMuro(r){
   else if(t==='pizarra'){g.fillStyle=lin(0,0,0,24,[[0,'#8b98b0'],[1,'#414c66']]);rr(-10,0,w+20,23,6);g.fill();for(i=-4;i<w+4;i+=18)circ(i+7,22,7,'#4a5672');g.fillStyle='rgba(230,240,255,0.45)';rr(0,3,w,5,3);g.fill();}
   else if(t==='hierba'){g.fillStyle=lin(0,0,0,30,[[0,'#a5d85a'],[1,'#3f7a35']]);g.beginPath();g.moveTo(-6,22);g.quadraticCurveTo(0,0,26,0);g.lineTo(w-26,0);g.quadraticCurveTo(w,0,w+6,22);for(x=w;x>0;x-=24)g.quadraticCurveTo(x-8,34+R()*10,x-24,20);g.closePath();g.fill();}
   else if(t==='almena'){cornisa(w,'#f7e2b4',c[1]);for(x=6;x<w-14;x+=30){caja(x,24,16,16,c[0]);caja(x+4,30,8,10,'rgba(50,30,20,0.6)');}}
+  else if(t==='roto'){rr(-4,0,w+8,15,3);g.fillStyle=c[1];g.fill();caja(0,2,w,4,'rgba(255,235,210,0.5)');for(x=-2;x<w-8;x+=17)caja(x,13,15,4+R()*14,c[R()<0.5?0:1]);}
   else cornisa(w,'#fbe8bc',c[1]);
 }
 function paintTren(r){
@@ -1683,6 +1752,103 @@ function paintAlcaniz(){
   caja(1060,370,250,350,'#d9b482');ventanas(1088,400,5,3,44,70,'#4a3a44');caja(1048,354,274,18,'#8a4e34');
   caja(1330,200,100,520,'#cfa872');sillaresFondo(R,1330,200,100,520);caja(1340,150,80,52,'#d9b482');tri([1332,152,1380,108,1428,152],'#3f6a8a');arco(1380,230,17,56,'#3f2c2c');circ(1380,330,26,'#f6e2b8');circ(1380,330,20,'#fff');caja(1378,314,4,18,'#2a2a32');caja(1380,329,14,4,'#2a2a32');
   suelo(712,'#c9a87c','#84664a');
+}
+/* ---------- los pueblos del capricho ---------- */
+function paintAlmudevar(){
+  var R=rnd(351),v=sky([[0,'#4a92d8'],[0.55,'#bcdff2'],[1,'#ffeab8']],[220,120,'rgba(255,230,150,0.9)','#ffd860']),i,x;
+  picos(v,400,110,420,'#a9b4cc',true,23);hills(v,500,20,0.005,'#d8bc66','#a8863c');
+  // campos de cereal
+  for(var j=0;j<6;j++){g.strokeStyle='rgba(150,110,40,0.35)';g.lineWidth=3;g.beginPath();g.moveTo(v.x0,520+j*32);g.quadraticCurveTo(800,505+j*32,v.x1,525+j*32);g.stroke();}
+  // el cerro redondo de la Corona, con restos de castillo y santuario
+  g.fillStyle='#b9915a';g.beginPath();g.moveTo(380,720);g.quadraticCurveTo(520,380,800,370);g.quadraticCurveTo(1090,380,1230,720);g.fill();
+  [[560,390,60,70],[1000,400,70,50]].forEach(function(c){caja(c[0],c[1],c[2],c[3]+30,'#c9a672');for(var k=c[0];k<c[0]+c[2]-8;k+=20)caja(k,c[1]-12+(k%3)*4,12,14,'#c9a672');});
+  caja(690,290,200,110,'#d9a870');sillaresFondo(R,690,290,200,110);caja(678,274,224,20,'#a8583c');arco(790,330,26,70,'#4a332c');ventanas(712,312,2,1,30,0);ventanas(836,312,2,1,30,0);
+  caja(890,210,70,190,'#cf9c66');sillaresFondo(R,890,210,70,190);tri([882,212,925,168,968,212],'#a8583c');arco(925,230,13,40,'#3f2c2c');caja(923,142,4,28,'#4a3a2a');caja(915,150,20,4,'#4a3a2a');
+  casas(R,v,712,['#e8c890','#d9a878','#f0dcb0'],50,100);
+  suelo(712,'#c9a866','#8a6a3a');
+}
+function paintUtebo(){
+  var R=rnd(361),v=sky([[0,'#3f86d0'],[0.55,'#aed8f2'],[1,'#f8eccc']],[1430,120,'rgba(255,240,180,0.85)','#ffe47a']),i,y;
+  casas(R,v,712,['#e0b890','#c98a62','#ead3a8','#d9a878'],110,210);
+  // la iglesia y la Torre de los Espejos
+  caja(560,470,240,250,'#c47a50');caja(548,452,264,22,'#8a4e34');for(i=590;i<780;i+=64)arco(i,520,18,80,'#3f2420');
+  function cuerpoT(x,y,w,h){caja(x,y,w,h,'#c4704a');caja(x,y,w*0.24,h,'rgba(80,30,15,0.2)');caja(x+w*0.76,y,w*0.24,h,'rgba(70,25,10,0.28)');for(var j=y+7;j<y+h;j+=11)caja(x,j,w,1.5,'rgba(255,225,190,0.3)');caja(x-7,y,w+14,10,'#f0dcb0');}
+  cuerpoT(820,430,150,290);cuerpoT(832,300,126,130);cuerpoT(848,205,94,95);
+  g.fillStyle='#3f6a8a';g.beginPath();g.moveTo(846,205);g.quadraticCurveTo(850,160,895,148);g.quadraticCurveTo(940,160,944,205);g.fill();caja(893,110,4,42,'#4a3a2a');circ(895,108,7,'#d9b85a');
+  var az=['#2fa0a8','#f4f0e0','#3f8a5a','#e6b43c','#2f66b0'];
+  for(y=318;y<690;y+=36)for(i=0;i<5;i++){var x=(y<430?840:830)+i*(y<430?23:28);tri([x,y+10,x+8,y,x+16,y+10,x+8,y+20],az[(i+Math.floor(y/36))%5]);}
+  [[868,330],[920,330],[895,228]].forEach(function(a){arco(a[0],a[1],14,62,'#f0dcb0');arco(a[0],a[1]+5,9,54,'#3a2420');});
+  // destellos de los espejos
+  for(i=0;i<9;i++){var sx=835+R()*120,sy=320+R()*340,s=6+R()*7;tri([sx-s,sy,sx,sy-2,sx+s,sy,sx,sy+2],'#fff');tri([sx,sy-s,sx+2,sy,sx,sy+s,sx-2,sy],'#fff');}
+  suelo(712,'#c9a87c','#866a4a');
+}
+function paintCasetas(){
+  var R=rnd(371),v=sky([[0,'#5a94cc'],[0.55,'#c0dcf0'],[1,'#ffe4bc']],[180,130,'rgba(255,220,150,0.9)','#ffd66a']),i,x;
+  hills(v,440,30,0.004,'#c2b478','#8f8450');
+  casas(R,v,640,['#e0b890','#c98a62','#ead3a8'],60,120);
+  // la estación: edificio de ladrillo, depósito de agua, postes y vías
+  caja(560,470,480,200,'#c98058');sillaresFondo(R,560,470,480,200);caja(544,450,512,24,'#8a4434');ventanas(590,500,8,1,56,0,'#3f4a66');for(x=600;x<1020;x+=110)arco(x+28,580,22,90,'#4a2e28');
+  caja(565,430,175,28,'#f4e4bc');g.font='28px Chewy,"Trebuchet MS",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#5a2e24';g.fillText('CASETAS',652,445,165);
+  caja(1210,330,18,340,'#8a7a6a');caja(1280,330,18,340,'#8a7a6a');g.fillStyle='#b0b8c4';rr(1180,250,150,100,30);g.fill();caja(1180,292,150,8,'#7a8494');
+  for(x=v.x0+90;x<v.x1;x+=280){caja(x,360,7,320,'#5a5a66');caja(x,372,70,5,'#5a5a66');}
+  g.strokeStyle='rgba(60,60,70,0.6)';g.lineWidth=2.5;g.beginPath();g.moveTo(v.x0,384);g.lineTo(v.x1,384);g.stroke();
+  suelo(668,'#b0a490','#6f665a');for(i=0;i<2;i++)caja(v.x0,688+i*34,v.x1-v.x0,6,'#4a4a56');for(x=v.x0;x<v.x1;x+=38)caja(x,684,12,52,'rgba(90,60,40,0.55)');
+}
+function paintSobradiel(){
+  var R=rnd(381),v=sky([[0,'#468cd4'],[0.55,'#b4daf2'],[1,'#f6eec8']],[1420,120,'rgba(255,238,170,0.85)','#ffe070']),i,x;
+  hills(v,450,22,0.005,'#9ab468','#66803f');
+  arboles(R,v,470,90,['#5f9448','#3f7a40','#8ab04a'],14,30,90);
+  // iglesia de Santiago
+  caja(1110,330,90,330,'#c98a60');sillaresFondo(R,1110,330,90,330);tri([1100,332,1155,268,1210,332],'#a8503c');arco(1155,360,17,55,'#3f2420');caja(1153,236,4,34,'#4a3a2a');caja(1145,244,20,4,'#4a3a2a');
+  // el palacio de los condes
+  caja(520,400,520,260,'#d28a5c');sillaresFondo(R,520,400,520,260);caja(504,378,552,26,'#8a4a34');
+  for(x=520;x<=1032;x+=102){caja(x,404,12,256,'#f0d9ac');caja(x-4,404,20,12,'#fbecc8');}
+  for(i=0;i<5;i++){x=553+i*102;caja(x,430,48,70,'#fbecc8');caja(x+6,436,36,64,'#4a3440');tri([x-4,430,x+24,412,x+52,430],'#fbecc8');caja(x+2,540,44,54,'#fbecc8');caja(x+7,545,34,44,'#4a3440');}
+  arco(781,590,34,72,'#fbecc8');arco(781,600,25,62,'#4a2e24');
+  // la barca del Ebro
+  caja(v.x0,668,v.x1-v.x0,140,'#5f9a8a');g.strokeStyle='#4a3a2a';g.lineWidth=3;g.beginPath();g.moveTo(v.x0,672);g.lineTo(v.x1,680);g.stroke();
+  g.fillStyle='#8a5a34';g.beginPath();g.moveTo(190,684);g.lineTo(360,684);g.lineTo(332,716);g.lineTo(216,716);g.fill();caja(270,640,6,46,'#6a4426');
+  arboles(R,v,640,14,['#3f7a40','#5f9448'],10,18,20);
+}
+function paintMora(){
+  var R=rnd(391),v=sky([[0,'#3c80c8'],[0.55,'#a8d0ee'],[1,'#f4ead0']],[190,110,'rgba(255,240,180,0.85)','#ffe47a']),i,x;
+  picos(v,440,170,380,'#8f9ab8',false,29);hills(v,500,45,0.004,'#7f9458','#566a38');
+  arboles(R,v,520,80,['#3f6a40','#2f5838','#557a40'],12,22,80);
+  casas(R,v,712,['#e0c090','#d9a878','#ead3a8'],50,110);
+  // el castillo de los Fernández de Heredia
+  g.fillStyle='#b08a5c';g.beginPath();g.moveTo(420,720);g.quadraticCurveTo(560,520,800,505);g.quadraticCurveTo(1040,520,1180,720);g.fill();
+  caja(590,320,420,220,'#d6ae7c');sillaresFondo(R,590,320,420,220);for(x=590;x<1000;x+=34)caja(x,302,21,20,'#d6ae7c');
+  [[540,260],[990,260],[760,230]].forEach(function(t){caja(t[0],t[1],80,290,'#cfa470');sillaresFondo(R,t[0],t[1],80,290);caja(t[0]+52,t[1],28,290,'rgba(80,50,25,0.2)');for(var k=0;k<3;k++)caja(t[0]+k*31,t[1]-20,19,22,'#cfa470');arco(t[0]+40,t[1]+40,8,32,'#3f2c2c');arco(t[0]+40,t[1]+130,8,32,'#3f2c2c');});
+  ventanas(650,370,3,2,44,60);ventanas(866,370,3,2,44,60);arco(800,450,30,90,'#f0dab0');arco(800,459,22,81,'#4a332c');
+  suelo(712,'#b89868','#7a603c');
+}
+function paintRubielos(){
+  var R=rnd(401),v=sky([[0,'#4a90d4'],[0.55,'#bce0f2'],[1,'#ffe8c0']],[1430,110,'rgba(255,228,160,0.85)','#ffd860']),i,x;
+  hills(v,380,55,0.0042,'#7a9058','#52683a');arboles(R,v,400,70,['#3f6a40','#2f5838'],10,20,80);
+  // casonas con balcones de madera
+  x=v.x0;var cols=['#e6c08c','#d9a874','#efd6a8','#cf9a70'],n=0;
+  while(x<v.x1){var w=150+R()*60,t=440+R()*60;caja(x,t,w,720-t,cols[n%4]);sillaresFondo(R,x,t+90,w,720-t-90);caja(x-12,t-16,w+24,18,'#7a4a30');
+    for(var k=x+24;k<x+w-34;k+=56){caja(k,t+26,26,40,'#4a3028');caja(k-10,t+66,46,8,'#6a4426');for(var b=k-8;b<k+36;b+=9)caja(b,t+48,3,20,'#6a4426');if(R()<0.6){circ(k+28,t+62,7,'#3f7a35');circ(k+30,t+58,4,'#e8433f');}}
+    arco(x+w/2,590,26,130,'#f0dab0');arco(x+w/2,598,19,122,'#5a3a2c');x+=w+4;n++;}
+  // el portal de San Antonio
+  caja(710,250,180,470,'#d8b280');sillaresFondo(R,710,250,180,470);caja(836,250,54,470,'rgba(80,50,25,0.2)');caja(696,236,208,18,'#8a5236');tri([700,238,800,168,900,238],'#a9553c');
+  arco(800,290,26,70,'#f0dab0');arco(800,297,19,62,'#4a3028');circ(800,400,24,'#f0dab0');circ(800,400,12,'#b0564a');arco(800,470,62,250,'#f0dab0');arco(800,482,50,240,'#3f2a22');
+  suelo(712,'#c4a47a','#82664a');
+}
+function paintBelchite(){
+  var R=rnd(411),v=sky([[0,'#5c6fa8'],[0.45,'#b9a4bc'],[0.75,'#f4c08c'],[1,'#f8a868']],[1180,330,'rgba(255,190,110,0.8)','#ffd08a']),i;
+  hills(v,520,22,0.004,'#b8946a','#80603f');
+  // muros que quedan en pie
+  function muro(x,w,y){g.fillStyle='#a8714f';g.beginPath();g.moveTo(x,720);g.lineTo(x,y+R()*30);for(var k=x+24;k<x+w;k+=24)g.lineTo(k,y+R()*46);g.lineTo(x+w,y+20+R()*40);g.lineTo(x+w,720);g.fill();for(var j=y+70;j<660;j+=80)for(k=x+22;k<x+w-26;k+=62)arco(k+10,j,10,34,'rgba(70,35,30,0.75)');}
+  muro(v.x0,300-v.x0,540);muro(330,200,500);muro(1090,230,520);muro(1360,v.x1-1360,480);
+  // la torre de San Martín, herida pero en pie
+  caja(560,210,150,510,'#b97a52');for(var y=218;y<700;y+=12)caja(560,y,150,2,'rgba(70,30,20,0.3)');caja(660,210,50,510,'rgba(60,25,15,0.25)');
+  g.fillStyle='#b97a52';g.beginPath();g.moveTo(560,212);g.lineTo(566,180);g.lineTo(596,196);g.lineTo(622,150);g.lineTo(646,188);g.lineTo(676,170);g.lineTo(710,212);g.fill();
+  [[602,240,18,66],[668,244,14,56],[614,360,22,80],[652,500,12,44]].forEach(function(a){arco(a[0],a[1],a[2],a[3],'#4a241c');});for(i=0;i<22;i++)circ(568+R()*132,230+R()*440,3+R()*5,'#5a2e22');
+  // el Arco de la Villa
+  caja(820,340,230,380,'#c58a5c');for(y=350;y<700;y+=13)caja(820,y,230,2,'rgba(80,40,20,0.3)');caja(808,326,254,18,'#e8cc9c');caja(860,260,150,68,'#c58a5c');tri([852,262,935,214,1018,262],'#8f4a34');
+  for(i=0;i<4;i++)arco(882+i*35,276,10,42,'#4a241c');arco(935,480,70,240,'#e8cc9c');arco(935,494,56,228,'#d99a6a');arco(935,420,16,46,'#4a241c');
+  suelo(712,'#b08c66','#6f5238');for(i=0;i<60;i++){var px=v.x0+R()*(v.x1-v.x0);ell(px,716+R()*30,6+R()*14,4+R()*6,0,'#9a7456');}
 }
 function paintPlatform(r){({muro:paintMuro,tren:paintTren,torre:paintTower,balsa:paintRaft,ribera:paintBank,aguaral:paintAguaral,palacio:paintPalacio,reloj:paintReloj,toldo:paintToldo,colegiata:paintColegiata,campanario:paintCampanario,cerezo:paintCerezo,puente:paintPuente,pilar:paintPilarTorre,cupula:paintCupula,modernista:paintModernista,balcon:paintBalcon,columna:paintColumna,fuente:paintFuente,portico:paintPortico,sombrilla:paintSombrilla,farola:paintFarola,tendedero:paintTendedero,corral:paintCorral,iglesia:paintIglesia,espadana:paintEspadana,pajar:paintPajar,paja:paintPaja,troncos:paintTroncos,tibetano:paintTibetano}[r.style]||paintRock)(r);}
 function paintTower(r){
@@ -2128,7 +2294,7 @@ var CORTO=['globo loco sin control','cae y hunde el mallo','estornudo que barre'
 // escribe encogiendo la letra si no cabe
 function cabe(t,x,y,size,max,col,stroke){g.font=size+'px Chewy,"Trebuchet MS",sans-serif';var w=g.measureText(t).width;text(t,x,y,w>max?size*max/w:size,col,'center',stroke);}
 function dosLineas(t){var p=t.split(' '),best=[t,''],m=1e9;for(var i=1;i<p.length;i++){var a=p.slice(0,i).join(' '),b=p.slice(i).join(' '),l=Math.max(a.length,b.length);if(l<m){m=l;best=[a,b];}}return best;}
-var sale=-1,pagina=0,PORPAG=12;
+var sale=-1;
 function squadMenu(){
   var dentro=squadNow();if(dentro.indexOf(sale)<0)sale=-1;
   text('Tu cuadrilla',W/2,78,82,'#fff','center','#7a3b25');
@@ -2146,25 +2312,94 @@ function squadMenu(){
   });
   button('back',30+6*222,492,212,272,'◀ Volver','#5b6b7a',44);
 }
-function levelMenu(){
-  var paginas=Math.ceil(LEVELS.length/PORPAG);
-  button('menu',30,30,250,96,'◀ Volver','#5b6b7a',42);
+/* ---------- la gira: provincias, comarcas y lo que se va abriendo ---------- */
+var INICIO=10;
+var PROVS=[
+  {id:'Huesca',ciudad:8,col:'#3f8a4a',comarcas:[['Reino de los Mallos',[10,9,0,1,4,2]],['Hoya de Huesca',[5,26]],['Jacetania',[14,15]],['Sobrarbe',[11,12]],['Somontano de Barbastro',[13]],['Ribagorza',[16]]]},
+  {id:'Zaragoza',ciudad:6,col:'#c0502f',comarcas:[['Comarca Central',[28,27]],['Ribera Alta del Ebro',[29]],['Cinco Villas',[20,3]],['Campo de Borja',[21]],['Tarazona y el Moncayo',[18]],['Comunidad de Calatayud',[17,22]],['Campo de Daroca',[19]],['Campo de Belchite',[32]]]},
+  {id:'Teruel',ciudad:7,col:'#8a4a9a',comarcas:[['Gúdar-Javalambre',[30,31]],['Sierra de Albarracín',[23]],['Matarraña',[24]],['Bajo Aragón',[25]]]}
+];
+var ganadas={};
+try{(localStorage.getItem('ovejas_ganadas')||'').split(',').forEach(function(v){if(v!=='')ganadas[+v]=1;});}catch(e){}
+// quien ya venía jugando conserva lo que había superado
+try{if(localStorage.getItem('ovejas_ganadas')===null){for(var q=0;q<Math.min(26,loadNum('nivel'));q++)ganadas[q]=1;}}catch(e){}
+function nGanadas(){return Object.keys(ganadas).length;}
+function ganar(i){ganadas[i]=1;try{localStorage.setItem('ovejas_ganadas',Object.keys(ganadas).join(','));}catch(e){}}
+// dónde cae cada pantalla: provincia, comarca y puesto
+function sitio(i){
+  for(var p=0;p<PROVS.length;p++){var P_=PROVS[p];if(P_.ciudad===i)return{p:p,ciudad:true};
+    for(var c=0;c<P_.comarcas.length;c++){var k=P_.comarcas[c][1].indexOf(i);if(k>=0)return{p:p,c:c,k:k,lista:P_.comarcas[c][1]};}}
+  return{p:0,inicio:true};
+}
+function abierta(i){
+  if(!cpu||ganadas[i]||i===INICIO)return true;
+  var s=sitio(i);
+  if(s.ciudad)return !!ganadas[s.p===0?INICIO:PROVS[0].ciudad];
+  return !!ganadas[s.k===0?PROVS[s.p].ciudad:s.lista[s.k-1]];
+}
+function siguiente(i){
+  var s=sitio(i);return s.lista&&s.k+1<s.lista.length?s.lista[s.k+1]:null;
+}
+// cuanto más se ha ganado, más fina apunta la máquina
+function dificultad(){var d=Math.pow(Math.min(1,nGanadas()/20),0.6);return{noise:[0.42-0.37*d,0.3-0.255*d],cunning:0.35+0.63*d};}
+
+var provSel=0,comSel=0;
+function tarjeta(i,x,y,w,h,rotulo){
+  var open=abierta(i),dn=pressedId==='lv'+i?5:0,mh=h-92;
+  if(open)hit('lv'+i,x,y,w,h);
+  g.fillStyle='rgba(20,30,50,0.3)';rr(x,y+9,w,h,24);g.fill();g.fillStyle=ganadas[i]?'#fff3bd':'#fffdf6';rr(x,y+dn,w,h,24);g.fill();
+  g.save();rr(x+9,y+9+dn,w-18,mh,16);g.clip();var iw=Math.max(w-18,mh*1.818),ih=iw*0.55;g.drawImage(miniatura(i),x+w/2-iw/2,y+9+dn+(mh-ih)/2,iw,ih);g.restore();
+  cabe(rotulo||LEVELS[i].short,x+w/2,y+h-58+dn,40,w-20,'#3a2c2c');
+  cabe(ganadas[i]?'Superada ✓':(open?'¡A jugar!':'Cerrada'),x+w/2,y+h-22+dn,30,w-20,open?'#2f8a3a':'#8a8078');
+  if(!open){g.fillStyle='rgba(30,35,50,0.6)';rr(x+9,y+9,w-18,mh,16);g.fill();text('🔒',x+w/2,y+9+mh/2,66,'#fff');}
+}
+function cuenta(l){return l.filter(function(i){return ganadas[i];}).length;}
+function cabecera(titulo,sub,volver){
+  button(volver,30,30,250,96,'◀ Volver','#5b6b7a',42);
   button('cuad',W-336,30,306,96,'Cuadrilla','#8a5ab8',44);
-  text(cpu?'Tu aventura':'Elegid escenario',W/2,70,78,'#fff','center','#7a3b25');
-  text(cpu?'Gana una pantalla para abrir la siguiente':'Dos jugadores: todos abiertos',W/2,146,34,'#fff','center','#7a3b25');
-  LEVELS.slice(pagina*PORPAG,(pagina+1)*PORPAG).forEach(function(L,n){
-    var i=pagina*PORPAG+n,x=36+(n%6)*256,y=178+Math.floor(n/6)*260,open=!cpu||i<=unlocked,dn=pressedId==='lv'+i?5:0;
-    if(open)hit('lv'+i,x,y,244,246);
-    g.fillStyle='rgba(20,30,50,0.3)';rr(x,y+9,244,246,22);g.fill();g.fillStyle='#fffdf6';rr(x,y+dn,244,246,22);g.fill();
-    g.save();rr(x+9,y+9+dn,226,146,15);g.clip();g.drawImage(miniatura(i),x-14,y+7+dn,273,150);g.restore();
-    circ(x+35,y+36+dn,25,'#e8433f');text(String(i+1),x+35,y+38+dn,32,'#fff');
-    cabe(L.short,x+122,y+184+dn,36,226,'#3a2c2c');
-    text(cpu&&i<unlocked?'Superada ✓':(open?'¡A jugar!':'Cerrada'),x+122,y+221+dn,30,open?'#2f8a3a':'#8a8078');
-    if(!open){g.fillStyle='rgba(30,35,50,0.6)';rr(x+9,y+9,226,146,15);g.fill();text('🔒',x+122,y+82,72,'#fff');}
+  cabe(titulo,W/2,70,78,940,'#fff','#7a3b25');
+  cabe(sub,W/2,146,36,1100,'#fff','#7a3b25');
+}
+function levelMenu(){
+  var P_=PROVS[provSel];
+  cabecera('Tu gira por Aragón',!cpu?'Dos jugadores: todo abierto':(!ganadas[INICIO]?'Todo empieza en Concilio':(!ganadas[PROVS[0].ciudad]?'Sigue por los Mallos o gana en Huesca capital para abrir más':'Elige provincia y comarca')),'menu');
+  PROVS.forEach(function(Q,n){
+    var x=260+n*370,y=182,on=n===provSel,dn=pressedId==='prov'+n?5:0,todas=[Q.ciudad].concat.apply([Q.ciudad],Q.comarcas.map(function(c){return c[1];})).filter(function(v,i,l){return l.indexOf(v)===i;});
+    hit('prov'+n,x,y,340,92);
+    g.fillStyle='rgba(20,30,50,0.3)';rr(x,y+8,340,92,30);g.fill();g.fillStyle=on?Q.col:'#fffdf6';rr(x,y+dn,340,92,30);g.fill();
+    if(on){g.strokeStyle='#ffe36e';g.lineWidth=7;rr(x+3,y+3+dn,334,86,28);g.stroke();}
+    cabe((n===0||abierta(Q.ciudad)?'':'🔒 ')+Q.id+'  '+cuenta(todas)+'/'+todas.length,x+170,y+48+dn,44,310,on?'#fff':Q.col,on?'rgba(0,0,0,0.35)':null);
   });
-  if(pagina>0)button('antes',W/2-430,700,240,86,'◀ Antes','#e8433f',42);
-  g.fillStyle='rgba(255,255,255,0.9)';rr(W/2-160,712,320,64,32);g.fill();text('Página '+(pagina+1)+' de '+paginas,W/2,746,36,'#3a2c2c');
-  if(pagina<paginas-1)button('despues',W/2+190,700,240,86,'Más ▶','#4f9a3a',42);
+  var desde=provSel===0?1:0;
+  if(provSel===0){
+    var R_=P_.comarcas[0],dr=pressedId==='com0'?5:0,hr=cuenta(R_[1]);hit('com0',40,300,400,232);
+    g.fillStyle='rgba(20,30,50,0.3)';rr(40,309,400,232,24);g.fill();g.fillStyle=hr===R_[1].length?'#fff3bd':'#fffdf6';rr(40,300+dr,400,232,24);g.fill();
+    g.strokeStyle='#e8a317';g.lineWidth=7;rr(44,304+dr,392,224,21);g.stroke();
+    g.save();rr(49,309+dr,382,126,16);g.clip();g.drawImage(miniatura(INICIO),49,267+dr,382,210);g.restore();
+    cabe(R_[0],240,465+dr,42,370,'#b0461f');
+    cabe(!ganadas[INICIO]?'Empieza en Concilio':hr+' de '+R_[1].length+' pueblos',240,507+dr,30,370,'#2f8a3a');
+    tarjeta(P_.ciudad,40,548,400,232,'Capital: Huesca');
+  }
+  else tarjeta(P_.ciudad,40,300,400,480,'Capital: '+P_.id);
+  var abre=!cpu||!!ganadas[P_.ciudad];
+  P_.comarcas.slice(desde).forEach(function(c,n){
+    var x=470+(n%4)*276,y=300+Math.floor(n/4)*248,dn=pressedId==='com'+(n+desde)?5:0,l=c[1],hechas=cuenta(l),todas=hechas===l.length,puede_=abre||hechas>0;
+    if(puede_)hit('com'+(n+desde),x,y,264,232);
+    g.fillStyle='rgba(20,30,50,0.3)';rr(x,y+9,264,232,22);g.fill();g.fillStyle=todas?'#fff3bd':'#fffdf6';rr(x,y+dn,264,232,22);g.fill();
+    g.save();rr(x+9,y+9+dn,246,112,15);g.clip();g.drawImage(miniatura(l[0]),x+9,y+dn-3,246,135);g.restore();
+    var t=dosLineas(c[0]);if(c[0].length<16)t=[c[0],''];
+    if(t[1]){cabe(t[0],x+132,y+144+dn,34,248,P_.col);cabe(t[1],x+132,y+176+dn,34,248,P_.col);}else cabe(t[0],x+132,y+160+dn,38,248,P_.col);
+    cabe(todas?'¡Completada! ✓':(puede_?hechas+' de '+l.length+(l.length>1?' pueblos':' pueblo'):'Gana en '+P_.id),x+132,y+210+dn,29,248,puede_?'#2f8a3a':'#8a8078');
+    if(!puede_){g.fillStyle='rgba(30,35,50,0.55)';rr(x+9,y+9,246,112,15);g.fill();text('🔒',x+132,y+66,64,'#fff');}
+  });
+}
+function comarcaMenu(){
+  var P_=PROVS[provSel],c=P_.comarcas[comSel],l=c[1],n=l.length,cols=Math.min(4,n),w=350,h=280;
+  cabecera(c[0],l[0]===INICIO&&!ganadas[INICIO]?'Todo empieza en Concilio':l.length>1?'Los pueblos se abren de uno en uno':'Un pueblo con mucho carácter','prov'+provSel);
+  l.forEach(function(i,k){
+    var fila=Math.floor(k/4),enFila=Math.min(4,n-fila*4),x=W/2-(enFila*370-20)/2+(k%4)*370,y=(n>4?200:300)+fila*300;
+    tarjeta(i,x,y,w,h);circ(x+36,y+36,26,P_.col);text(String(k+1),x+36,y+38,34,'#fff');
+  });
 }
 function draw(){
   camera();
@@ -2173,6 +2408,7 @@ function draw(){
   buttons=[];
   background();
   if(state==='levels'){water=740;var k2=rocks;rocks=[];drawWater();rocks=k2;levelMenu();return;}
+  if(state==='comarca'){water=740;var k4=rocks;rocks=[];drawWater();rocks=k4;comarcaMenu();return;}
   if(state==='squad'){water=740;var k3=rocks;rocks=[];drawWater();rocks=k3;squadMenu();return;}
   if(state==='menu'){water=740;var keep=rocks;rocks=[];drawWater();rocks=keep;menu();return;}
   var WB=LEVELS[level].water;wave(water-22,7,1.7,WB[2],WB[3],null);
@@ -2213,13 +2449,15 @@ function draw(){
     g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='rgba(20,30,50,0.5)';g.fillRect(0,0,sw,sh);
     var ms=Math.min(sw/W,sh/H);g.setTransform(dpr*ms,0,0,dpr*ms,dpr*(sw-W*ms)/2,dpr*(sh-H*ms)/2);
     var won=cpu&&winner===0;
-    var msg=winner<0?'¡Todas al agua!':(cpu?(won?(level===LEVELS.length-1?'¡Todo Aragón es tuyo!':(level===10?'¡A cenar a Concilio!':'¡Pantalla superada!')):'Gana la máquina'):'¡Ganan las '+TEAM[winner].name+'!');
+    var sig=siguiente(level),yo=sitio(level),titulo=level===INICIO?'¡Empieza la gira!':(yo.ciudad?'¡'+PROVS[yo.p].id+' conquistada!':(nGanadas()>=LEVELS.length?'¡Todo Aragón es tuyo!':(sig===null?'¡Comarca completada!':'¡Pantalla superada!')));
+    var msg=winner<0?'¡Todas al agua!':(cpu?(won?titulo:'Gana la máquina'):'¡Ganan las '+TEAM[winner].name+'!');
     text(msg,W/2,210,msg.length>20?84:100,'#fff','center',winner<0?'#333':TEAM[winner].dark);
     if(nueva>=0){g.fillStyle='#fffdf2';rr(W/2-560,48,1120,96,48);g.fill();cabe('¡Nueva oveja en la cuadrilla: la '+POW[nueva].name+'!',W/2,99,58,1060,POW[nueva].col);}
     if(winner>=0){var champ=teamAlive(winner);champ.forEach(function(c,i){drawSheep(icon(winner,c.pow,c.undies),W/2+(i-(champ.length-1)/2)*200,400-Math.abs(Math.sin(time*5+i))*45,2,0);});}
-    if(won&&level<LEVELS.length-1)button('next',W/2-440,540,420,130,'Siguiente ▶','#4f9a3a',52);
-    else button('again',W/2-440,540,420,130,cpu&&!won?'Reintentar':'¡Revancha!','#e8433f',52);
-    button('map',W/2+20,540,420,130,'Escenarios','#5b6b7a',52);
+    if(won&&level===INICIO){button('next',W/2-650,540,420,130,LEVELS[sig].short+' ▶','#4f9a3a',52);button('capital',W/2-210,540,420,130,'Huesca capital ▶','#c0662f',48);button('map',W/2+230,540,420,130,'Mapa','#5b6b7a',52);}
+    else if(won&&sig!==null){button('next',W/2-440,540,420,130,'Siguiente ▶','#4f9a3a',52);button('map',W/2+20,540,420,130,'Mapa','#5b6b7a',52);}
+    else if(won){button('map',W/2-440,540,420,130,'Elegir camino ▶','#4f9a3a',50);button('again',W/2+20,540,420,130,'Repetir','#5b6b7a',52);}
+    else{button('again',W/2-440,540,420,130,cpu?'Reintentar':'¡Revancha!','#e8433f',52);button('map',W/2+20,540,420,130,'Mapa','#5b6b7a',52);}
     if(nueva>=0)button('cuad',W/2-210,690,420,90,'Ver cuadrilla','#8a5ab8',42);
   }
 }
@@ -2231,18 +2469,19 @@ function pos(e){return{x:(e.clientX-ox)/sc,y:(e.clientY-oy)/sc};}
 function angleTo(p){return Math.atan2(p.y-active.y,p.x-active.x);}
 function press(id){
   if(id.indexOf('sel')===0){if(humanTurn()&&!aim)choose(sheep[+id.slice(3)]);return;}
-  if(id==='one'){cpu=true;state='levels';pagina=Math.floor(unlocked/PORPAG);}
-  else if(id==='two'){cpu=false;state='levels';pagina=0;}
-  else if(id==='antes')pagina=Math.max(0,pagina-1);
-  else if(id==='despues')pagina=Math.min(Math.ceil(LEVELS.length/PORPAG)-1,pagina+1);
+  if(id==='one'){cpu=true;if(!ganadas[INICIO]){provSel=0;comSel=0;state='comarca';}else state='levels';}
+  else if(id==='capital'){setLevel(PROVS[0].ciudad);newGame(true);}
+  else if(id==='two'){cpu=false;state='levels';}
+  else if(id.indexOf('prov')===0){provSel=+id.slice(4);state='levels';}
+  else if(id.indexOf('com')===0){comSel=+id.slice(3);state='comarca';}
   else if(id.indexOf('lv')===0){setLevel(+id.slice(2));newGame(cpu);}
   else if(id==='cuad'){squadBack=state;state='squad';sale=-1;}
   else if(id==='back')state=squadBack;
   else if(id.indexOf('pick')===0){fichar(+id.slice(4));snd.beee();}
-  else if(id==='next'){setLevel(level+1);newGame(true);}
-  else if(id==='map'){state='levels';pagina=Math.floor(level/PORPAG);aim=null;hissStop();}
+  else if(id==='next'){setLevel(siguiente(level));newGame(true);}
+  else if(id==='map'){var st=sitio(level);provSel=st.p;comSel=0;state=st.p===0&&st.c===0?'comarca':'levels';aim=null;hissStop();}
   else if(id==='again')newGame(cpu);
-  else if(id==='menu'){state='menu';aim=null;hissStop();setLevel(0);}
+  else if(id==='menu'){state='menu';aim=null;hissStop();setLevel(INICIO);}
   else if(id==='full'){try{var pr=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
   else if(id==='mode'){tapMode=!tapMode;save('toque',tapMode);}
   else if(id==='sound'){soundOn=!soundOn;save('sonido',soundOn);hissStop();if(soundOn)snd.beee();}
