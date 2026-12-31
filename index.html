@@ -403,6 +403,33 @@ function montaFrases(){
   // las del enebro, para cuando de verdad haya un enebro
   ['P'].forEach(function(m){[GEN,FAM].forEach(function(d){d[m]=d[m].filter(function(t){if(/enebro/i.test(t)){if(QUIPS.enebro.indexOf(t)<0)QUIPS.enebro.push(t);return false;}return true;});});});
 }
+/* ---------- lo que dicen ahora los zagales, y cómo suena en cada provincia ({quio}/{quia}) ---------- */
+var JOVEN={
+ L:['¡En plan, que vuelo, {quia}!','¡Literal que estoy volando, bro!','¡En plan literal, {quio}!','¡En plan literal, bro!','¡Esto es súper random, bro!','¡Voy farmeando aura!','¡Estoy en mi era voladora!','¡POV: eres una oveja que vuela!','¡De locos, {quia}, de locos!','¡Bro, mírame, en plan pájaro!','¡Me renta muchísimo este vuelo!','¡Six seveeen!','¡Modo pro activado, bro!','¡Literal un dron con lana!','¡Que voy, en plan, a tope, {quio}!','¡Flipa, {quia}, flipa!','¡Esto va directo a mi story!'],
+ C:['¡Bro, te has pasado!','¡Te has pasado tres pueblos, bro!','¿En serio, {quia}? En plan, ¿en serio?','¡Eso ha sido muy cringe!','¡Literal me has roto, {quio}!','¡Red flag, {quia}, red flag!','¡Menos mil de aura, bro!','¡Bro, en plan, de qué vas!','¡No me renta este topetazo!','¡Qué fuerte, {quia}, literal!','¡Te has pasado mucho, {quio}!','¡En plan, qué te he hecho, bro!','¡Ese golpe no era necesario, literal!'],
+ P:['¡Menuda leche, literal!','¡He perdido todo el aura, {quia}!','¡En plan, me he hecho puré!','¡Bro, he visto mi lore entero!','¡GG, me retiro!','¡Eso no ha sido muy pro, {quio}!','¡Literal sin lomo, bro!','¡En plan literal, {quia}, ay!','¡Qué cringe, me han visto todas!'],
+ R:['¡Bro, que no está climatizada!','¡En plan, literal chipiada!','¡El móvil, bro, el móvil!','¡Spa súper random, {quia}!','¡No me renta nada mojarme!','¡Adiós aura, adiós permanente!','¡Literal congelada, {quio}!','¡Bro, en plan, sácame!'],
+ E:['Bro, ¿tú entiendes al pastor?','En plan, me aburro, literal','Literal, {quia}, literal','En plan… ¿sabes? En plan…','¿Hacemos un TikTok, {quia}?','No hay cobertura, bro, literal','Six seven… no preguntes','Estoy en mi era de pastar','Tu balido da un poco de cringe','Me renta una siesta, {quio}','Es que tal cual, {quia}, tal cual','Real, bro, real','Mi prima es súper random','¿Tienes cargador, {quio}?','Ese esquilado es muy aesthetic','En plan literal, {quia}, ¿qué hacemos?','Bro, te has pasado con el tomillo','El pastor es un NPC, literal']
+};
+var HABLA={Huesca:['quio','quia'],Teruel:['quió','quiá'],Zaragoza:['co','co']};
+var VOCATIVO=/(^|[\s¡¿,])(co|maños?|mañas?|moceta|mocé|zagal(es)?|quio|quia|bro|\{quio\}|\{quia\})(?=[\s,.!?…]|$)/i;
+function mayus(t,k){return /(^|[¡¿.]\s*)$/.test(t)?k.charAt(0).toUpperCase()+k.slice(1):k;}
+function habla(t){                                          // cada oveja habla como en su provincia
+  var H=HABLA[PROVS[sitio(level).p].id],zgz=H[0]==='co';
+  t=t.replace(/\{(quio|quia)\}/g,function(m,k,i,todo){return mayus(todo.slice(0,i),!zgz&&Math.random()<0.12?'co':H[k==='quia'?1:0]);});
+  if(!zgz)t=t.replace(/(^|[\s¡¿,])([Cc])o(?=[\s,.!?…]|$)/g,function(m,antes,c,i,todo){
+    if(Math.random()<0.2)return m;var k=H[Math.random()<0.65?1:0];return antes+(c==='C'?k.charAt(0).toUpperCase()+k.slice(1):k);});
+  return t;
+}
+function alDia(t){                                          // a veces, a lo de siempre se le pega una muletilla de ahora
+  if(level===32||Math.random()>0.18||/literal|en plan|bro|\{qui|random/i.test(t)||t.length>32)return t;
+  var voc=VOCATIVO.test(t),r=Math.random();
+  if(r<0.3&&/^¡(Que|Qué|Me|Voy|Esto|Ya|Menudo|Ay|No|Se|Sin|Con|Más|Hoy)(?=[ ,])/.test(t))return '¡En plan, '+t.charAt(1).toLowerCase()+t.slice(2);
+  var cola=voc?[', literal',', en plan literal']:[', {quia}',', {quia}',', {quio}',', bro',', literal',', en plan literal',', en plan literal {quio}',', en plan literal bro'];
+  var c=pick(cola),fin=/[!?]$/.test(t)?t.slice(-1):'';
+  if(/[…]!?$/.test(t))return t;
+  return (fin?t.slice(0,-1):t)+c+fin;
+}
 var dichas={};
 try{JSON.parse(localStorage.getItem('ovejas_dichas')||'[]').forEach(function(t){dichas[t]=1;});}catch(e){}
 function apunta(){try{localStorage.setItem('ovejas_dichas',JSON.stringify(Object.keys(dichas)));}catch(e){}}
@@ -411,15 +438,16 @@ function sinDecir(a){return a.filter(function(t){return !dichas[t];});}
 function refrescaPueblo(n){MM.forEach(function(m){var a=PUEBLO[n][m];if(a.length&&!sinDecir(a).length)a.forEach(function(t){delete dichas[t];});});}
 function frase(tipo){
   var m={fly:'L',hit:'C',water:'R',chat:'E',crash:'P'}[tipo],s=sitio(level),prov=PROVS[s.p].id,sobrio=level===32;
-  var capas=[[PUEBLO[level][m],0.46],[sobrio?[]:PROV[prov][m],0.16],[sobrio?[]:FAM[m],0.12],[GEN[m],0.26]];
+  var capas=[[PUEBLO[level][m],0.40],[sobrio?[]:PROV[prov][m],0.13],[sobrio?[]:FAM[m],0.09],[GEN[m],0.20],[sobrio?[]:JOVEN[m],0.18]];
   var libres=capas.map(function(c){return[sinDecir(c[0]),c[1]];}).filter(function(c){return c[0].length;});
   if(!libres.length){capas.forEach(function(c){c[0].forEach(function(t){delete dichas[t];});});libres=capas.filter(function(c){return c[0].length;});}
   var r=Math.random()*libres.reduce(function(a,c){return a+c[1];},0),i=0;while(i<libres.length-1&&(r-=libres[i][1])>0)i++;
-  var l=libres[i][0],t=l[Math.floor(Math.random()*l.length)];dichas[t]=1;apunta();return t;
+  var l=libres[i][0],t=l[Math.floor(Math.random()*l.length)];dichas[t]=1;apunta();return alDia(t);
 }
 montaFrases();
 var BT=3.1,charla=4,estrellada=false;
 function say(x,y,text){
+  text=habla(text);
   bubbles.push({x:x,y:y,text:text,t:BT});if(bubbles.length>3)bubbles.shift();
 }
 
@@ -430,6 +458,7 @@ function newGame(vsCpu){
   var spread=Math.max(1,Math.min(1.22,sw/Math.min(sh/(CAMB-baseTop),sw/W)/W));
   arenaL=800-800*spread;arenaR=800+800*spread;
   rocks=m.rocks.map(function(r,i){var o={};for(var k in r)o[k]=r[k];o.x=800+(r.x-800)*spread;o.w=r.w*spread;if(o.amp)o.amp*=spread;o.x0=o.x;o.y0=r.y;o.seed=i*97+Math.floor(Math.random()*999)+1;o.spr=null;o.cool=0;o.ph=i*1.7;return o;});
+  sentencia=null;igualaSuelos();
   sheep=[];
   var kinds=squadNow().sort(function(){return Math.random()-0.5;});
   [[rocks[0],0],[rocks[rocks.length-1],1]].forEach(function(side){
@@ -511,9 +540,69 @@ function startTurn(){
   if(turnCount>10){waterTarget-=38;say(W/2,water-60,LEVELS[level].flood||'¡Que sube el río!');}
   var who=cpu?(turnTeam===0?'Tu turno':'Turno de la máquina'):('Turno: ovejas '+TEAM[turnTeam].name);
   banner={t:cpu&&turnTeam===1?1.7:4.2,text:who,col:TEAM[turnTeam].col};
+  sheep.forEach(function(q){q.atascada=false;q.qt=0;q.ax=undefined;});vaiven(turnCount===1);
   guiaTurno();snd.beee();
 }
 
+/* ---------- suelos que suben y bajan, sentencia del primero en caer y ovejas atascadas ---------- */
+var vaivenI=0,sentencia=null,VAIVEN=[1,0.6,-1,-0.6],ALZA=30,vaivenDicho=false;
+function igualaSuelos(){                                     // las intermedias, por parejas a izquierda y derecha, con la misma media
+  var n=rocks.length,i;vaivenI=Math.floor(Math.random()*4);vaivenDicho=false;
+  for(i=1;i<=Math.floor((n-2)/2);i++){var A_=rocks[i],B_=rocks[n-1-i],m=(A_.y+B_.y)/2;
+    A_.y=A_.y0=A_.ybase=m;B_.y=B_.y0=B_.ybase=m;A_.lado=1;B_.lado=-1;}
+}
+function vaiven(ya){                                         // cada turno cambian: ahora baja una, luego la de enfrente
+  if(GUIA&&!ya)return;
+  var k=VAIVEN[(vaivenI+turnCount)%4],movidas=[];
+  rocks.forEach(function(r){if(!r.lado)return;var m=r.ybase+r.lado*k*ALZA;
+    if(ya){r.y=r.y0=m;r.meta=m;return;}
+    if(Math.abs(m-r.y0)>4)movidas.push(r);r.meta=m;});
+  if(!movidas.length)return;
+  movidas.forEach(function(r){burst(r.x+r.w/2,water,9,'220,248,255',230,6,700);rings.push({x:r.x+r.w/2,y:water,r:10,max:r.w*0.6,t:0,flat:true});});
+  play('casta',0.5,0.6);
+  var q=sheep.filter(function(o){return o.alive&&o.rock&&o.rock.lado;})[0];
+  if(q&&!vaivenDicho){vaivenDicho=true;say(q.x,q.y-60,pick(['¡Que se mueve el suelo, {quia}!','¡Bro, que me bajan!','¡Esto sube y baja, {quio}!']));}
+}
+// ¿esta oveja aún puede quedarse arriba? (si va derecha al agua, no)
+function salvable(q){
+  if(q.loco>0||q.held)return false;
+  if(q.zip||q.carry)return true;
+  var c={x:q.x,y:q.y,vx:q.vx,vy:q.vy,r:q.r,air:q.air,glide:q.glide,tx:q.tx,ty:q.ty,phase:q.phase,ground:q.ground,firme:true,loco:0};
+  for(var i=0;i<150;i++){
+    if(c.ground&&Math.abs(c.vx)<140&&c.y<water-30)return true;
+    physics(c,1/60,true);
+    if(c.y>water-8)return false;
+  }
+  return c.y<water-30;
+}
+function sentenciar(dt){                                     // quien primero se queda sin ovejas, pierde
+  if(GUIA)return false;
+  if(sentencia){sentencia.t+=dt;if(sentencia.t>0.9){endTurn();return true;}return false;}
+  var a=teamAlive(0).length,b=teamAlive(1).length;
+  if(!a===!b)return false;
+  var w=a?0:1,q=teamAlive(w).filter(salvable)[0];
+  if(q){sentencia={w:w,t:0};q.hitCd=1;say(q.x,q.y-70,pick(['¡Por los pelos, {quia}!','¡Aguanto yo, ganamos!','¡La última en pie, literal!']));}
+  return false;
+}
+function alAgua(s){                                          // con la partida ya sentenciada, las ganadoras flotan
+  if(sentencia&&s.team===sentencia.w){s.y=water-10;s.vy=0;s.vx*=0.9;return;}
+  drown(s);
+}
+function atasco(s,dt){                                       // rodando sin moverse del sitio: se la da por quieta
+  if(s.atascada){
+    if(Math.abs(s.vx)+Math.abs(s.vy)>60){s.atascada=false;s.qt=0;return false;}
+    s.vx=s.vy=0;s.ground=true;if(s.y>water-8)alAgua(s);return true;
+  }
+  return false;
+}
+function quieta(s,dt){
+  if(s.ax===undefined||Math.hypot(s.x-s.ax,s.y-s.ay)>40){s.ax=s.x;s.ay=s.y;s.qt=0;return false;}
+  s.qt+=dt;
+  if(s.windup>0||s.held||s.carry||s.zip||s.loco>0||s.baila>0||s.redoble>0||s.uvas>0||s.brasa>0||s.glide>0)return false;
+  if(s.qt<1.1)return false;
+  if(!s.ground){s.atascada=true;s.vx=s.vy=0;s.air=0;s.ground=true;}
+  return true;
+}
 /* ---------- física (compartida con la máquina) ---------- */
 function launch(s,ang,power){
   var v=380+power*620;s.firme=guiando();if(s.firme)GUIA.dmin=1e9;
@@ -553,7 +642,7 @@ function physics(s,dt,sim){
     if(vn<0){
       var bounce=vn<-260?0.42:0;
       if(r.bouncy&&vn<-190&&uy<-0.6){bounce=0.78;if(!sim)snd.boing();}
-      if(!sim&&r.crumble&&vn<-240&&uy<-0.6&&r.cool<=0){r.cool=0.6;r.y0+=30;r.y+=30;snd.boom();burst(s.x,r.y,16,'214,170,112',300,7,900);}
+      if(!sim&&r.crumble&&vn<-240&&uy<-0.6&&r.cool<=0){r.cool=0.6;r.y0+=30;r.y+=30;if(r.lado){r.ybase+=30;r.meta+=30;}snd.boom();burst(s.x,r.y,16,'214,170,112',300,7,900);}
       s.vx-=(1+bounce)*vn*ux;s.vy-=(1+bounce)*vn*uy;
       if(!sim&&vn<-330){snd.bonk();shake=Math.max(shake,4);}
       if(!sim&&vn<-430&&!estrellada&&state==='flight'){estrellada=true;say(s.x,s.y-55,frase('crash'));}
@@ -939,6 +1028,8 @@ function drown(s){
 function moveWorld(dt){
   rocks.forEach(function(r){
     if(r.cool>0)r.cool-=dt;
+    if(r.meta!==undefined&&Math.abs(r.meta-r.y0)>0.2){var sube=(r.meta-r.y0)*Math.min(1,dt*3);r.y0+=sube;
+      if(!r.amp&&!r.sway){r.y+=sube;sheep.forEach(function(s){if(s.alive&&!s.held&&s.ground&&s.rock===r)s.y+=sube;});}}
     if(r.sway){var my=r.y0+Math.sin(time*2.1+r.ph)*r.sway,d=my-r.y;sheep.forEach(function(s){if(s.alive&&!s.held&&s.ground&&s.rock===r)s.y+=d;});r.y=my;return;}
     if(!r.amp)return;
     var nx=r.x0+Math.sin(time*0.9+r.ph)*r.amp,ny=Math.min(r.y0,water-48)+Math.sin(time*2.3+r.ph)*4,dx=nx-r.x,dy=ny-r.y;
@@ -989,12 +1080,13 @@ function update(dt){
       if(s.carry){carry(s,dt/3);continue;}
       if(s.held)continue;
       s.zipCd-=dt/3;
-      if(s.zip){desliza(s,dt/3);if(s.y>water-8)drown(s);continue;}
+      if(s.zip){desliza(s,dt/3);if(s.y>water-8)alAgua(s);continue;}
       if(s.windup>0){s.windup-=dt/3;s.vx*=0.9;s.vy*=0.9;if(s.windup<=0)sneeze(s);continue;}
       if(s.sticky>0)s.sticky-=dt/3;
+      if(atasco(s,dt/3))continue;
       physics(s,dt/3,false);hazards(s);engancha(s);if(s.baila>0)baile(s,dt/3);if(s.redoble>0)redoble(s,dt/3);if(s.uvas>0)uveando(s,dt/3);if(s.brasa>0)ardiendo(s,dt/3);
       if(s.slam&&s.ground)slam(s);else if(s.slam)s.vy=Math.min(s.vy+2600*dt/3,1100);
-      if(s.y>water-8){if(s.carry){s.carry.held=false;s.carry=null;}drown(s);}
+      if(s.y>water-8){if(s.carry){s.carry.held=false;s.carry=null;}alAgua(s);}
     }
     collide();
     if(balon)mueveBalon(dt/3);
@@ -1004,13 +1096,16 @@ function update(dt){
     if(manada)mueveManada(dt/3);
   }
 
+  if(sentenciar(dt))return;
+
   if(state==='flight'){
     flightT+=dt;
     if(!used&&flightT>0.2&&active.alive&&POW[active.pow].id==='brasas'&&rivalCerca(active.x,active.y,active.team,105))power(active.x,active.y);
     if(cpu&&turnTeam===1&&!(GUIA&&GUIA.turno&&!used))cpuPower();
-    var moving=sheep.some(function(s){return s.alive&&(!s.ground||Math.abs(s.vx)>14||s.air>0||s.windup>0||s.held||s.loco>0||!!s.zip||s.baila>0||s.redoble>0||s.uvas>0||s.brasa>0);})||!!balon||!!cencerro||uvas.length>0||!!brocha||!!manada;
+    sheep.forEach(function(s){if(s.alive){if(flightT<0.6){s.ax=undefined;s.qt=0;}s.calma=quieta(s,dt);}});
+    var moving=sheep.some(function(s){return s.alive&&!s.calma&&(!s.ground||Math.abs(s.vx)>14||s.air>0||s.windup>0||s.held||s.loco>0||!!s.zip||s.baila>0||s.redoble>0||s.uvas>0||s.brasa>0);})||!!balon||!!cencerro||uvas.length>0||!!brocha||!!manada;
     settleT=moving?0:settleT+dt;
-    if(settleT>0.6||flightT>9)endTurn();
+    if(settleT>0.6||flightT>8)endTurn();
   }else if(state==='play'){
     if(!active.alive)endTurn();
   }
@@ -2409,7 +2504,7 @@ function hud(vw){
 /* ---------- la portada: cartel, botones y todo el rebaño de decorado ---------- */
 var menuDesde=0,DECO={};
 var REBANO=[[2,215,612,1.3],[3,315,711,1.55],[4,418,620,1.3],[5,520,716,1.55],[6,622,616,1.3],[7,722,706,1.55],[8,825,612,1.3],[9,925,711,1.55],[10,1028,620,1.3],[11,1128,716,1.55],[12,1230,616,1.3],[13,1330,706,1.55],[14,1425,612,1.3]];
-var PIROPOS=['¡Beee!','¡Fíchame, maña!','¡Que no soy de adorno!','¡Esa mano quieta!','¡No me toques la lana!','¡Llévame de gira!','¡Co, que hago cosquillas!'];
+var PIROPOS=['¡Bro, te has pasado!','¡En plan, suelta, quia!','¡Literal, no me toques!','¡Six seveeen!','¡Beee!','¡Fíchame, maña!','¡Que no soy de adorno!','¡Esa mano quieta!','¡No me toques la lana!','¡Llévame de gira!','¡Co, que hago cosquillas!'];
 function mata(x,y,s,fase){                                  // mata de hierba que se mece
   g.lineCap='round';for(var i=0;i<9;i++){var a=(i-4)*0.16+Math.sin(time*1.6+fase+i)*0.05,l=s*(1-Math.abs(i-4)*0.11);
     g.strokeStyle=i%2?'#4d8a2c':'#77b23c';g.lineWidth=s*0.09;g.beginPath();g.moveTo(x+(i-4)*s*0.07,y);g.quadraticCurveTo(x+(i-4)*s*0.1+a*l*0.4,y-l*0.7,x+(i-4)*s*0.1+a*l*1.5,y-l);g.stroke();}
@@ -2860,7 +2955,7 @@ function escenaIntro(t){
     if(v>0){estelas(x+v*v*4200,y-v*700,1);}
     oveja(0,0,x+v*v*4200,y-v*700+v*v*300,3,v*13,{infl:v>0?0.3:infl,ground:v===0});
     g.restore();
-    if(t<1.15)globo(frase1('a',['¡Que me voy de gira!','¡Arreando, que es tarde!','¡Ya estoy despierta, co!']),x+60,y-240,t-0.1,68);
+    if(t<1.15)globo(frase1('a',['¡Que me voy de gira!','¡Arreando, que es tarde!','¡Ya estoy despierta, quia!']),x+60,y-240,t-0.1,68);
     pum('¡BEEE!',x+470,y-40,t-0.02,'#ff8a3c');pum('¡PRRRT!',x+40,y+40,t-1.08,'#9ad04a');
     lugar(10,t);
   }else if(t<2.75){                                        // Riglos
@@ -2868,7 +2963,7 @@ function escenaIntro(t){
     g.save();zoom(800,520,1.14-u*0.08);paisaje(e);
     [[2,1,0.16,1.4],[3,0,0.29,1.2]].forEach(function(q,i){var uu=u-q[2],xx=x0-60+(x1-x0+160)*uu;oveja(q[1],q[0],xx,520-Math.sin(uu*3.1416)*150+i*40,q[3],Math.sin(time*14+i)*0.3,{ground:false});});
     estelas(x,y,1);oveja(0,0,x,y,3,u*13,{ground:false});g.restore();
-    globo(frase1('b',['¡Aparta, maña, que vuelo!','¡Que voy de propio!','¡Co, qué viaje!']),x,y-170,t-1.75);
+    globo(frase1('b',['¡Aparta, maña, que vuelo!','¡Que voy de propio!','¡Quia, qué viaje!']),x,y-170,t-1.75);
     lugar(0,t-1.6);
   }else if(t<4.15){                                        // el Pilar y su campanazo
     u=t-2.75;e=E[6];var golpe=0.4,bx=960,by=330;
@@ -2880,7 +2975,7 @@ function escenaIntro(t){
     if(u<golpe)estelas(x,y,1);
     oveja(0,2,x,y,2.7,u<golpe?-0.35:-(u-golpe)*11,{ground:false,bizca:u>golpe});g.restore();
     pum('¡TOLÓN!',bx+220,by-110,u-golpe);
-    globo(frase1('c',['¡Que estamos en misa!','¡Maña, las campanas!','¡Ya han dau las doce!']),x+60,y-150,u-golpe-0.04);
+    globo(frase1('c',['¡Que estamos en misa!','¡Co, las campanas!','¡Ya han dau las doce!']),x+60,y-150,u-golpe-0.04);
     lugar(6,u);
   }else if(t<5.55){                                        // el tozolón del Torico
     u=t-4.15;e=E[7];r=e.r[e.r.length-1];x=r.x+r.w*0.45;y=r.y-52;INTRO.px=x;INTRO.py=y;var hit_=0.35,v2=u-hit_;
@@ -2889,7 +2984,7 @@ function escenaIntro(t){
     else{oveja(1,0,x+v2*760,y-v2*900+v2*v2*700,2.2,v2*17,{ground:false,bizca:true});oveja(0,1,x,y-Math.abs(Math.sin(v2*9))*70*Math.exp(-v2*4),3,0,{});}
     g.restore();
     pum('¡CATAPLÚN!',520,370,v2,'#ff6a4a');
-    globo(frase1('d',['¡Menudo tozolón me has dau!','¡Mira que eres zaforas!','¡Co, que no soy un bolo!']),800,170,v2-0.04);
+    globo(frase1('d',['¡Menudo tozolón me has dau!','¡Mira que eres zaforas!','¡Quiá, que no soy un bolo!']),800,170,v2-0.04);
     lugar(7,u);
   }else if(t<6.95){                                        // al agua en Loarre
     u=t-5.55;e=E[2];var cae=0.35,v3=u-cae;x=800;INTRO.px=x;INTRO.py=735;
@@ -2931,7 +3026,7 @@ function escenaIntro(t){
     if(u>0.8){var k4=Math.min(1,(u-0.8)*5);g.save();g.translate(W/2,435);g.scale(k4,k4);tabla(-390,-40,780,82,26,true);text('de gira por pueblos y ciudades',0,3,54,'#fff6dc','center','#4a2410');g.restore();}
     var fl=[[0,2,210],[1,6,450],[0,4,690],[1,1,930],[0,3,1170],[1,0,1400]];
     fl.forEach(function(q,i){var a=Math.max(0,Math.min(1,(u-0.35-i*0.09)*3.2)),salto=Math.max(0,Math.sin(time*7-i*0.9))*42;oveja(q[0],q[1],q[2],930-a*270+Math.sin(a*3.1416)*-60-(a===1?salto:0),2.3,Math.sin(time*7+i)*0.08,{ground:false});});
-    globo(frase1('g',['¡Venga, que nos vamos, co!','¡A por todo Aragón, maños!','¡Quién dijo miedo!']),1170,530,u-1.45,58);
+    globo(frase1('g',['¡Venga, que nos vamos, quia!','¡A por todo Aragón, maños!','¡Quién dijo miedo!']),1170,530,u-1.45,58);
   }
 }
 function introDraw(){
@@ -3054,7 +3149,7 @@ function previoDraw(u){
     g.save();g.translate(cx,cy+Math.sin(time*3)*6);g.scale(z,z);g.rotate(Math.sin(time*2.2)*0.015);
     tabla(-640,-175,1280,350,60,true);titular('¿CÓMO SE',0,-70,150,'#fff6dc','#ffd98a',u-2.9,0);titular('JUEGA?',0,78,190,'#ffe85a','#f59a14',u-3.05,2);g.restore();
     for(i=0;i<14;i++){var f=(time*0.8+i*0.173)%1;estrella(W/2+Math.cos(i*2.4)*(560+(i%4)*55),300+Math.sin(i*2.4)*(210+(i%3)*40),Math.sin(f*3.14)*30*k,'#fff7c0');}
-    if(u>4.6)globo('¡Atiende, maño!',sx-60,560,u-4.6,58);
+    if(u>4.6)globo('¡Atiende, quio!',sx-60,560,u-4.6,58);
   }
   if(u<0.5){g.fillStyle='rgba(12,8,24,'+(1-u/0.5)+')';g.fillRect(x0-100,y0-100,x1-x0+200,y1-y0+200);}
   lana((u-PREVIO+0.16)/0.32);
