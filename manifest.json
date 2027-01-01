@@ -1,15 +1,15 @@
 {
- "name": "El Corral de Concilio Games",
+ "name": "⠀",
  "short_name": "Ternascos",
- "description": "Ovejas de gira por Aragón",
+ "description": "Ternascos de gira por Aragón",
  "lang": "es",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
  "orientation": "landscape",
- "background_color": "#2f86d6",
- "theme_color": "#2f86d6",
+ "background_color": "#8f3a24",
+ "theme_color": "#8f3a24",
  "icons": [
   {
    "src": "icono.png",
