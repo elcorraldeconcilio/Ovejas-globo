@@ -4353,7 +4353,7 @@ function draw(){
   if(state==='pueblook'){puebloListo();return;}
   if(state==='levels'){water=740;var k2=rocks;rocks=[];drawWater();rocks=k2;levelMenu();return;}
   if(state==='comarca'){water=740;var k4=rocks;rocks=[];drawWater();rocks=k4;comarcaMenu();return;}
-  if(state==='dos'||state==='online'||state==='codigo'||state==='sala'){water=740;var k7=rocks;rocks=[];drawWater();rocks=k7;onlineMenu();return;}
+  if(state==='dos'||state==='online'||state==='codigo'||state==='sala'||state==='apodo'||state==='penauno'||state==='penacod'||state==='pena'){water=740;var k7=rocks;rocks=[];drawWater();rocks=k7;onlineMenu();return;}
   if(state==='squad'){water=740;var k3=rocks;rocks=[];drawWater();rocks=k3;squadMenu();return;}
   if(state==='menu'){water=740;var keep=rocks;rocks=[];drawWater();rocks=keep;menu();return;}
   var WB=LEVELS[level].water;wave(water-22,7,1.7,WB[2],WB[3],null);
@@ -4882,7 +4882,7 @@ function irAlMapa(){if(!ganadas[INICIO]){provSel=0;comSel=0;state='comarca';}els
 function press(id){
   if(onlinePulsa(id))return;
   if(ELIGE&&id.indexOf('lv')===0){elegidoPueblo(+id.slice(2));return;}
-  if(ELIGE&&id==='menu'){ELIGE=false;if(!RED){state='online';}else if(RED.jugando){state='over';overT=1;}else{state='sala';procesa();}return;}
+  if(ELIGE&&id==='menu'){ELIGE=false;if(!RED){state=ONL.llamar?'pena':'online';ONL.llamar=null;}else if(RED.jugando){state='over';overT=1;}else{state='sala';procesa();}return;}
   if(id==='menu'||id==='one')salirRed();
   if(id==='ruleta'){var vuelve=squadBack;premios=[];premios.push({tipo:'ruleta'});abrePremio();if(PREMIO)PREMIO.vuelta=vuelve;return;}
   if(id==='saltartuto'){finTuto();return;}
@@ -4982,7 +4982,7 @@ empiezaIntro();
 var last=0;
 function loop(ts){
   var dt=Math.min(0.033,(ts-last)/1000||0.016);last=ts;
-  paso(dt);draw();velar();
+  paso(dt);penaPaso(dt);draw();penaAviso();velar();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -5235,20 +5235,22 @@ function entraEn(accion,lv){
     ONL.ocupado=false;ONL.aviso='';ONL.enlace=null;ELIGE=false;
     RED={sala:r.code,yo:r.yo,juego:1,n:0,locales:{},cuarto:null,lv:lv===undefined?INICIO:lv,jugando:false,conectado:true,acc:0};
     try{localStorage.setItem('ovejas_sala',r.code);}catch(e){}
-    state='sala';RED.con=conexion(r.code,r.yo);RED.con.abre();
+    state='sala';ONL.deLlamada=false;RED.con=conexion(r.code,r.yo);RED.con.abre();
+    if(ONL.llamar)penaLlama(r.code,RED.lv);
   },function(e){
+    var quien=ONL.deLlamada;ONL.deLlamada=false;ONL.llamar=null;
     ONL.ocupado=false;ONL.tecleado='';ELIGE=false;if(state!=='codigo')state='online';
-    ONL.aviso=e.message==='noexiste'?'No hay ninguna partida con ese número':e.message==='llena'?'Esa partida ya tiene dos jugadores':
+    ONL.aviso=quien&&e.message==='llena'?'Otro se te ha adelantado':e.message==='noexiste'?'No hay ninguna partida con ese número':e.message==='llena'?'Esa partida ya tiene dos jugadores':
       (e.message==='red'||/network/.test(e.code||''))?'Sin cobertura, o el servidor no responde. Prueba otra vez':'El servidor dice que no: '+(e.code||e.message);
   });
 }
 function salirRed(){
-  if(RED){RED.con.salir();RED=null;}
+  if(RED){penaCalla();RED.con.salir();RED=null;}
   Math.random=AZAR;ELIGE=false;ONL.aviso='';ONL.tecleado='';aim=null;bubbles=[];hissStop();
 }
 function salaGuardada(){try{return localStorage.getItem('ovejas_sala');}catch(e){return null;}}
 function compartir(){
-  var u=location.origin+location.pathname+'?sala='+RED.sala,t='¡Te reto a los Ternascos! Sala '+RED.sala;
+  var u=location.origin+location.pathname+'?sala='+RED.sala,t=RED.llamada&&!RED.llamada.para?'¡Llamada al rebaño! El primero que entre juega. Sala '+RED.sala:'¡Te reto a los Ternascos! Sala '+RED.sala;
   var wa=function(){window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank');};
   if(navigator.share)navigator.share({title:'Ternascos',text:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')wa();});else wa();
 }
@@ -5262,6 +5264,8 @@ function elegidoPueblo(n){                                    // quien crea la s
 
 /* ---------- pantallas de antes de jugar ---------- */
 function onlinePulsa(id){
+  if(penaPulsa(id))return true;
+  if(id==='crear'||id==='unirme'||id==='volversala'||id==='entrarenlace')ONL.llamar=null;
   if(id==='dosaqui'){cpu=false;state='levels';}
   else if(id==='online'){cpu=false;ONL.aviso='';state='online';}
   else if(id==='crear'){if(!ONL.ocupado){ELIGE=true;cpu=false;ONL.aviso='';state='levels';}}
@@ -5269,7 +5273,7 @@ function onlinePulsa(id){
   else if(id==='volversala'){var u=salaGuardada();entraEn(function(){return unirseSala(u);});}
   else if(id==='entrarenlace'){var c=ONL.enlace;entraEn(function(){return unirseSala(c);});}
   else if(id==='compartir'){if(RED)compartir();}
-  else if(id==='salirsala'){salirRed();state='online';}
+  else if(id==='salirsala'){var aPena=RED&&RED.llamada;salirRed();if(aPena)penaAbre();else state='online';}
   else if(id==='revred'){if(RED)RED.con.revancha();}
   else if(id==='otropueblo'){ELIGE=true;state='levels';}
   else if(id==='borra'){ONL.tecleado=ONL.tecleado.slice(0,-1);ONL.aviso='';}
@@ -5292,11 +5296,12 @@ function onlineMenu(){
   }else if(state==='online'){
     cabecera('A distancia','Con un código de 4 cifras o un enlace','two');
     var ult=salaGuardada();
-    if(ONL.enlace)button('entrarenlace',W/2-380,230,760,170,'Entrar en la sala '+ONL.enlace,'#4f9a3a',62);
-    else{button('crear',W/2-640,240,600,190,'Crear sala','#e2362f',70);button('unirme',W/2+40,240,600,190,'Unirme con código','#2a6cd8',60);
-      if(ult)button('volversala',W/2-330,480,660,110,'Volver a la sala '+ult,'#d9901a',50);}
-    rayas(660);
-    cabe('Con todos los poderes · online v2',W/2,745,34,1200,'#fff','#7a3b25');
+    if(ONL.enlace)button('entrarenlace',W/2-380,220,760,170,'Entrar en la sala '+ONL.enlace,'#4f9a3a',62);
+    else{button('crear',W/2-640,215,600,175,'Crear sala','#e2362f',70);button('unirme',W/2+40,215,600,175,'Unirme con código','#2a6cd8',60);}
+    if(ult&&!ONL.enlace){button('pena',W/2-640,430,600,160,'Mi peña','#8a5ab8',66);button('volversala',W/2+40,430,600,160,'Volver a la sala '+ult,'#d9901a',50);}
+    else button('pena',W/2-380,430,760,160,'Mi peña','#8a5ab8',66);
+    rayas(665);
+    cabe('Con todos los poderes y la peña · online v3',W/2,745,34,1200,'#fff','#7a3b25');
   }else if(state==='codigo'){
     cabecera('Escribe el código','Las 4 cifras que te ha pasado tu rival','online');
     for(var i=0;i<4;i++){ficha(190+i*140,200,124,150);text(ONL.tecleado[i]||'',252+i*140,280,110,'#3a2c2c');}
@@ -5312,8 +5317,8 @@ function onlineMenu(){
       cabe('Código de la sala',W/2,112,50,760,'#fff6dc','#4a2410');
       g.font='220px '+ROTULO;text2(RED.sala,W/2,268,220);
       cabe(LEVELS[RED.lv].short,W/2,357,40,760,'#ffe36e','#4a2410');
-      button('compartir',W/2-330,440,660,140,'Enviar enlace','#4f9a3a',62);
-      cabe(RED.sqRival?'¡Ya está aquí tu rival!':'Esperando a tu rival…',W/2,650,56,1100,'#fff','#7a3b25');
+      button('compartir',W/2-330,440,660,140,RED.llamada?'Avisar por WhatsApp':'Enviar enlace','#4f9a3a',62);
+      cabe(RED.sqRival?'¡Ya está aquí tu rival!':!RED.llamada?'Esperando a tu rival…':RED.llamada.para?'Reto enviado a '+RED.llamada.paraApodo+'…':'Llamada enviada a tu peña…',W/2,650,56,1100,'#fff','#7a3b25');
     }else{
       tabla(W/2-420,180,840,240,40,true);
       cabe('Sala '+RED.sala,W/2,260,90,760,'#fff6dc','#4a2410');
@@ -5323,6 +5328,7 @@ function onlineMenu(){
     else if(ONL.aviso)cabe(ONL.aviso,W/2,720,44,1200,'#fff','#a9211f');
     else cabe('La pantalla de la sala se queda esperando: no hace falta tocar nada',W/2,720,32,1200,'#fff','#7a3b25');
   }
+  else penaMenu();
 }
 function avisoRed(vw){                                        // el letrerito de estado, bajo el viento
   if(!RED||!RED.jugando||state==='over')return;
@@ -5341,6 +5347,204 @@ function avisoRed(vw){                                        // el letrerito de
 try{var enlaceSala=/[?&]sala=(\d{4})\b/.exec(location.search);
   if(enlaceSala){ONL.enlace=enlaceSala[1];cpu=false;state='online';history.replaceState(null,'',location.pathname);}}catch(e){}
 
+/* ================================================================
+   La peña: amigos, presencia y la llamada al rebaño.
+   Quien nunca entra en una peña no carga nada: el juego no cambia.
+   ================================================================ */
+var PENA={con:null,datos:null,desfase:0,aviso:null,vista:0,sonado:0,juega:null,pag:0,teclado:'',cod:'',enlace:null,sale:0,espera:0,suelta:null,tras:null};
+function lee(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function pon(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+function ahora(){return Date.now()+PENA.desfase;}
+function sello(){return firebase.database.ServerValue.TIMESTAMP;}
+function miembroYo(){return ONL.db.ref('penas/'+PENA.con+'/miembros/'+ONL.uid);}
+function penaError(e){
+  ONL.ocupado=false;
+  ONL.aviso=e&&e.code==='PERMISSION_DENIED'?'Falta publicar las reglas nuevas en Firebase':
+    e&&e.message==='noexiste'?'No hay ninguna peña con ese código':'Sin cobertura, o el servidor no responde. Prueba otra vez';
+}
+function penaSuelta(){if(PENA.suelta)PENA.suelta();PENA.suelta=null;PENA.con=null;PENA.datos=null;PENA.aviso=null;}
+function penaPresente(){
+  if(!PENA.con)return;PENA.juega=!!(RED&&RED.jugando);
+  miembroYo().set({apodo:lee('ovejas_apodo')||'Ternasco',oveja:squadNow()[0],on:true,juega:PENA.juega,visto:sello()}).catch(penaError);
+}
+function penaConecta(){
+  var code=lee('ovejas_pena');if(!code||!lee('ovejas_apodo')||PENA.con===code)return;
+  prepara().then(function(){
+    if(PENA.con===code||lee('ovejas_pena')!==code)return;
+    penaSuelta();PENA.con=code;
+    var ref=ONL.db.ref('penas/'+code),yo=miembroYo(),info=ONL.db.ref('.info/connected'),dif=ONL.db.ref('.info/serverTimeOffset');
+    var fi=info.on('value',function(s){if(s.val()!==true||PENA.con!==code)return;
+      yo.child('visto').onDisconnect().set(sello());
+      yo.child('on').onDisconnect().set(false).then(penaPresente,penaPresente);});
+    var fd=dif.on('value',function(s){PENA.desfase=s.val()||0;});
+    var fr=ref.on('value',function(s){if(PENA.con!==code)return;PENA.datos=s.val()||{};penaMira();},function(e){penaError(e);});
+    PENA.suelta=function(){info.off('value',fi);dif.off('value',fd);ref.off('value',fr);};
+  }).catch(penaError);
+}
+function penaEntra(code,nueva){                               // crear la peña, o apuntarse a una
+  if(ONL.ocupado)return;ONL.ocupado=true;ONL.aviso='Conectando…';
+  prepara().then(function(){
+    if(!nueva)return conPlazo(ONL.db.ref('penas/'+code+'/creada').once('value'),10000).then(function(s){if(!s.val())throw new Error('noexiste');return code;});
+    var intenta=function(n){var c=String(100000+Math.floor(Math.random()*900000));
+      return conPlazo(ONL.db.ref('penas/'+c+'/creada').set(sello()),10000).then(function(){return c;},function(e){if(n<=1)throw e;return intenta(n-1);});};
+    return intenta(5);
+  }).then(function(c){
+    return conPlazo(ONL.db.ref('penas/'+c+'/miembros/'+ONL.uid).set({apodo:lee('ovejas_apodo'),oveja:squadNow()[0],on:true,juega:false,visto:sello()}),10000).then(function(){return c;});
+  }).then(function(c){
+    var antes=lee('ovejas_pena');
+    if(antes&&antes!==c)ONL.db.ref('penas/'+antes+'/miembros/'+ONL.uid).set(null).catch(function(){});
+    ONL.ocupado=false;ONL.aviso='';PENA.enlace=null;pon('ovejas_pena',c);penaSuelta();penaConecta();state='pena';
+  }).catch(function(e){PENA.cod='';penaError(e);});
+}
+function penaDeja(){
+  if(PENA.con)miembroYo().set(null).catch(function(){});
+  penaSuelta();pon('ovejas_pena',null);state='penauno';ONL.aviso='';
+}
+function penaMira(){                                          // ¿está llamando alguien?
+  var l=PENA.datos&&PENA.datos.llamada;
+  if(!l||l.de===ONL.uid||(l.para&&l.para!==ONL.uid)||ahora()-l.t>300000||l.t===PENA.vista){PENA.aviso=null;return;}
+  PENA.aviso=l;
+}
+function penaLlama(sala,lv){                                  // mi llamada (o mi reto a uno)
+  var q=ONL.llamar;ONL.llamar=null;if(!q||!PENA.con)return;
+  var l={de:ONL.uid,apodo:lee('ovejas_apodo'),sala:sala,lv:lv,t:sello()};if(q.para){l.para=q.para;l.paraApodo=q.apodo;}
+  RED.llamada=l;
+  ONL.db.ref('penas/'+PENA.con+'/llamada').set(l).catch(function(e){penaError(e);});
+}
+function penaCalla(){                                         // retiro mi llamada: ya hay rival, o me voy
+  if(!PENA.con||!RED||!RED.llamada)return;
+  var l=PENA.datos&&PENA.datos.llamada;
+  if(!l||l.de===ONL.uid)ONL.db.ref('penas/'+PENA.con+'/llamada').set(null).catch(function(){});
+}
+function penaPaso(dt){
+  if(RED&&RED.llamada&&!RED.llamada.servida&&RED.cuarto&&RED.cuarto.jugadores&&RED.cuarto.jugadores[1]){penaCalla();RED.llamada.servida=true;}
+  if(PENA.con){var j=!!(RED&&RED.jugando);if(j!==PENA.juega){PENA.juega=j;miembroYo().child('juega').set(j).catch(function(){});}}
+  if(PENA.aviso&&ahora()-PENA.aviso.t>300000)PENA.aviso=null;
+  PENA.espera-=dt;
+  if(PENA.espera<=0){PENA.espera=20;if(lee('ovejas_pena')&&!PENA.con)penaConecta();}
+}
+function penaSuena(){
+  [['beee',0.9,1.35,0],['beee',0.9,0.75,330],['bell',0.8,1.3,700],['beee',0.9,1.6,1000]].forEach(function(n){setTimeout(function(){play(n[0],n[1],n[2]);},n[3]);});
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}
+}
+function penaAviso(){                                         // el cartel de «te están llamando», encima de lo que haya
+  var l=PENA.aviso;
+  if(!l||RED||ONL.ocupado||state==='flight'||state==='intro'||state==='tuto'||state==='premio'||state==='finguia'||state==='apodo')return;
+  if(PENA.sonado!==l.t){PENA.sonado=l.t;penaSuena();}
+  var ms=Math.min(sw/W,sh/H),n=buttons.length,y=500+Math.sin(time*9)*4;
+  g.setTransform(dpr*ms,0,0,dpr*ms,dpr*(sw-W*ms)/2,dpr*(sh-H*ms)/2);
+  tabla(W/2-540,y,1080,270,40,true);
+  cabe(l.para?'¡'+l.apodo+' te reta!':'¡Llamada al rebaño!',W/2,y+55,66,1000,'#ffe36e','#4a2410');
+  cabe((l.para?'Un duelo, mano a mano':l.apodo+' busca rival')+(LEVELS[l.lv]?' en '+LEVELS[l.lv].short:''),W/2,y+112,40,1000,'#fff6dc','#4a2410');
+  button('voy',W/2-470,y+145,560,100,'¡Voy!','#3f8f2f',64);
+  button('luego',W/2+130,y+145,340,100,'Ahora no','#5b6b7a',44);
+  hit('nada',W/2-540,y,1080,270);
+  buttons=buttons.splice(n).concat(buttons);
+}
+function hace(t){
+  var m=Math.max(0,Math.round((ahora()-t)/60000));
+  return m<2?'hace un momento':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' días';
+}
+function miembros(){
+  var m=PENA.datos&&PENA.datos.miembros||{};
+  return Object.keys(m).filter(function(u){return m[u]&&m[u].apodo;}).map(function(u){var o=m[u];return{uid:u,apodo:o.apodo,oveja:o.oveja,on:!!o.on,juega:!!o.juega,visto:o.visto||0};})
+    .sort(function(a,b){return (b.uid===ONL.uid)-(a.uid===ONL.uid)||b.on-a.on||b.visto-a.visto;});
+}
+function comparte(titulo,texto,u){
+  var wa=function(){window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+u),'_blank');};
+  if(navigator.share)navigator.share({title:titulo,text:texto,url:u}).catch(function(e){if(!e||e.name!=='AbortError')wa();});else wa();
+}
+function penaAbre(){                                          // por dónde se entra a la peña
+  cpu=false;ONL.aviso='';PENA.sale=0;
+  if(!lee('ovejas_apodo')){PENA.teclado='';state='apodo';return;}
+  var ya=lee('ovejas_pena');
+  if(PENA.enlace&&PENA.enlace!==ya){state='penauno';return;}
+  if(!ya){state='penauno';return;}
+  PENA.enlace=null;state='pena';penaConecta();
+}
+function penaPulsa(id){
+  if(id==='pena')penaAbre();
+  else if(id==='voy'){var l=PENA.aviso;if(!l)return true;PENA.vista=l.t;PENA.aviso=null;press('menu');ONL.deLlamada=true;cpu=false;state='online';entraEn(function(){return unirseSala(l.sala);});}
+  else if(id==='luego'){if(PENA.aviso)PENA.vista=PENA.aviso.t;PENA.aviso=null;}
+  else if(id==='llamada'){ONL.llamar={};ELIGE=true;state='levels';ONL.aviso='';}
+  else if(id.indexOf('reta_')===0){
+    var o=miembros().filter(function(m){return m.uid===id.slice(5);})[0];if(!o)return true;
+    if(o.uid===ONL.uid){PENA.teclado=o.apodo;state='apodo';return true;}
+    ONL.llamar={para:o.uid,apodo:o.apodo};ELIGE=true;state='levels';ONL.aviso='';
+  }
+  else if(id==='penacrea')penaEntra(null,true);
+  else if(id==='penacodigo'){PENA.cod='';ONL.aviso='';state='penacod';}
+  else if(id==='penaenlace')penaEntra(PENA.enlace,false);
+  else if(id==='penainvita'){var c=lee('ovejas_pena');comparte('Ternascos','Únete a mi peña de Ternascos (código '+c+')',location.origin+location.pathname+'?pena='+c);}
+  else if(id==='penasale'){if(PENA.sale>time){PENA.sale=0;penaDeja();}else PENA.sale=time+4;}
+  else if(id==='penamas')PENA.pag++;
+  else if(id.indexOf('k_')===0){
+    var k=id.slice(2);ONL.aviso='';
+    if(k==='borra')PENA.teclado=PENA.teclado.slice(0,-1);
+    else if(k==='ok'){var a=PENA.teclado.trim();if(!a){ONL.aviso='Pon al menos una letra';return true;}pon('ovejas_apodo',a);penaPresente();penaAbre();}
+    else if(PENA.teclado.length<10)PENA.teclado+=k==='_'?' ':(PENA.teclado.length&&PENA.teclado.slice(-1)!==' '?k.toLowerCase():k);
+  }
+  else if(id.indexOf('pk')===0){
+    if(ONL.ocupado)return true;ONL.aviso='';
+    if(id==='pkborra')PENA.cod=PENA.cod.slice(0,-1);
+    else if(PENA.cod.length<6){PENA.cod+=id.slice(2);snd.beee(0.2);if(PENA.cod.length===6)penaEntra(PENA.cod,false);}
+  }
+  else return false;
+  return true;
+}
+function penaAvisoTexto(y){if(ONL.aviso){tabla(W/2-560,y-40,1120,80,30,false);cabe(ONL.aviso,W/2,y,44,1060,'#fff6dc','#4a2410');}}
+function penaMenu(){
+  if(state==='apodo'){
+    button('online',30,30,250,96,'◀ Volver','#5b6b7a',42);
+    cabe('¿Cómo te llaman?',W/2,78,66,900,'#fff','#7a3b25');
+    ficha(W/2-360,130,720,110);cabe(PENA.teclado||'Tu apodo',W/2,186,66,660,PENA.teclado?'#3a2c2c':'#b3a48a');
+    ['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'].forEach(function(fila,f){
+      var x0=W/2-fila.length*64-(f===2?100:0);
+      for(var i=0;i<fila.length;i++)button('k_'+fila[i],x0+i*128+5,272+f*122,118,110,fila[i],'#2a6cd8',58);
+      if(f===2)button('k_borra',x0+7*128+5,272+2*122,190,110,'⌫','#5b6b7a',64);
+    });
+    button('k__',W/2-430,645,500,105,'Espacio','#5b6b7a',44);
+    button('k_ok',W/2+100,645,330,105,'Listo','#3f8f2f',60);
+    penaAvisoTexto(262);
+  }else if(state==='penauno'){
+    cabecera('Tu peña','Tus colegas de siempre, sin desconocidos','online');
+    if(PENA.enlace){button('penaenlace',W/2-420,240,840,180,'Entrar en la peña '+PENA.enlace,'#3f8f2f',60);
+      if(lee('ovejas_pena'))cabe('Dejarás la peña en la que estás ahora',W/2,470,36,1100,'#fff','#7a3b25');}
+    else{button('penacrea',W/2-640,240,600,200,'Crear peña','#e2362f',66);button('penacodigo',W/2+40,240,600,200,'Tengo un código','#2a6cd8',58);}
+    cabe('Te verán como «'+lee('ovejas_apodo')+'»',W/2,560,40,1100,'#fff','#7a3b25');
+    penaAvisoTexto(660);
+  }else if(state==='penacod'){
+    cabecera('Código de la peña','Las 6 cifras que te han pasado','pena');
+    for(var i=0;i<6;i++){ficha(110+i*105,220,96,130);text(PENA.cod[i]||'',158+i*105,288,82,'#3a2c2c');}
+    ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(d,n){
+      if(!d)return;
+      button(d==='⌫'?'pkborra':'pk'+d,860+(n%3)*200,190+Math.floor(n/3)*144,180,128,d,d==='⌫'?'#5b6b7a':'#2a6cd8',76);
+    });
+    if(ONL.aviso){tabla(100,430,660,96,30,false);cabe(ONL.aviso,430,479,38,620,'#fff6dc','#4a2410');}
+  }else if(state==='pena'){
+    cabecera('Mi peña','Código '+(lee('ovejas_pena')||'')+' · toca a un colega para retarle','online');
+    var l=miembros(),paginas=Math.max(1,Math.ceil(l.length/8)),p=PENA.pag%paginas;
+    l.slice(p*8,p*8+8).forEach(function(m,n){
+      var x=100+(n%2)*710,y=185+Math.floor(n/2)*108,yo=m.uid===ONL.uid;
+      hit('reta_'+m.uid,x,y,690,100);
+      ficha(x,y,690,100,yo?'#fff0b8':'#fbf0d4');
+      drawSheepCon(0,m.oveja|0,x+70,y+58,1.05,{});
+      cabe(m.apodo+(yo?' (tú)':''),x+270,y+52,46,260,'#3a2c2c');
+      var on=yo||m.on;circ(x+430,y+50,13,on?(m.juega?'#d9901a':'#3f8f2f'):'#a8a29a');
+      cabe(on?(m.juega?'Jugando':'Conectado'):hace(m.visto),x+565,y+52,34,220,'#5a4a3a');
+    });
+    if(!PENA.datos)cabe('Conectando…',W/2,330,56,900,'#fff','#7a3b25');
+    else if(l.length<2)cabe('Todavía estás tú solo: invita a tus colegas',W/2,420,48,1100,'#fff','#7a3b25');
+    button('llamada',100,635,690,130,'¡Llamada al rebaño!','#e2362f',60);
+    button('penainvita',820,635,330,130,'Invitar','#3f8f2f',52);
+    button('penasale',1180,635,320,130,PENA.sale>time?'¿Seguro?':'Salir',PENA.sale>time?'#a9211f':'#5b6b7a',48);
+    if(paginas>1)button('penamas',1510,340,80,130,'▸','#5b6b7a',60);
+    if(ONL.aviso){tabla(W/2-560,560,1120,66,28,false);cabe(ONL.aviso,W/2,594,38,1060,'#fff6dc','#4a2410');}
+  }
+}
+try{var enlacePena=/[?&]pena=(\d{6})\b/.exec(location.search);
+  if(enlacePena){PENA.enlace=enlacePena[1];history.replaceState(null,'',location.pathname);cpu=false;penaAbre();}}catch(e){}
+if(lee('ovejas_pena'))PENA.espera=1.5;
 // para pruebas automáticas
 window.__ovejas={
   sounds:function(){var B=buildBank(44100),o={};Object.keys(B).forEach(function(k){o[k]=B[k].map(function(d){var m=0,bad=0;for(var i=0;i<d.length;i++){if(!isFinite(d[i]))bad++;m=Math.max(m,Math.abs(d[i]));}return[+(d.length/44100).toFixed(2),+m.toFixed(2),bad];});});return o;},
