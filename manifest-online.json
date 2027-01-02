@@ -1,0 +1,26 @@
+{
+  "name": "⠀",
+  "short_name": "Ternascos",
+  "description": "Ternascos de gira por Aragón",
+  "lang": "es",
+  "start_url": "./online.html",
+  "scope": "./online.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#8f3a24",
+  "theme_color": "#8f3a24",
+  "icons": [
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
